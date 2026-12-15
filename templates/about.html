@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Kusina Kita</title>
+    <style>
+        body {
+            background-color: #239e77;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            width: 100%;
+            align-items: flex-start;
+            justify-content: space-between;
+            background-color: #467750;
+            padding: 40px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: left;
+            justify-content: left;
+            position: relative;
+        }
+
+        .logo {
+            height: 120px;
+            position: absolute;
+            top: -40px;
+            left: 5px;
+        }
+
+        nav {
+            margin-right: 1000px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e0e8e2;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #a8d5a2;
+        }
+
+        .header-email {
+            position: absolute;
+            top: -12px;
+            right: -1300px;
+            font-size: 14px;
+        }
+
+        .email-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #2a3f3f;
+            color: #ffffff;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .email-btn:hover {
+            background-color: #3d5c5c;
+            color: #a8d5a2;
+        }
+
+        /* MAIN */
+        main {
+            padding-top: 120px;
+            flex: 1;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        section p {
+            text-align: justify;
+        }
+
+        h1,
+        h2 {
+            color: #2a3f3f;
+        }
+
+        /* Audio Player */
+        .audio-player {
+            width: 300px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e8e2;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        #progress {
+            width: 0%;
+            height: 100%;
+            background-color: #467750;
+            transition: width 0.2s;
+        }
+
+        #progressPercent {
+            display: block;
+            margin-top: 5px;
+            font-weight: bold;
+            color: #467750;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #467750;
+            color: #e0e8e2;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            font-size: 18px;
+            background-color: #467750;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 12px 16px;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        #backToTop:hover {
+            background-color: #3d5c5c;
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, #e0e8e2, #89c07e);
+            padding: 50px 20px;
+            border-radius: 12px;
+            margin: 40px auto;
+            max-width: 900px;
+            color: #2a3f3f;
+            /* dark text for contrast */
+        }
+
+        .sponsored-brands {
+            background: linear-gradient(135deg, #89c07e, #f0cd6e);
+            /* green to yellow gradient */
+            color: #2a3f3f;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 40px;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .sponsored-brands h2 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #2a3f3f;
+        }
+
+        .brand-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .brand {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            transition: transform 0.3s;
+        }
+
+        .brand:hover {
+            transform: translateY(-5px);
+        }
+
+        .brand img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            color: #2a3f3f;
+        }
+
+        article p::first-letter {
+            font-size: 3em;
+            /* Makes the first letter big */
+            font-weight: bold;
+            /* Makes it bold */
+            float: left;
+            /* Moves it beside the text */
+            line-height: 1;
+            /* Adjust vertical alignment */
+            margin-right: 5px;
+            /* Adds space after the big letter */
+            color: #121010;
+            /* Optional: gives it color */
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="top-bar">
+            <a href="/">
+                <img src="/static/assets/logoW.png" alt="Kusina Kita Logo" class="logo">
+            </a>
+            <div class="header-email">
+                <a href="#" class="email-btn" onclick="showEmailDialog()">Email Us</a>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/recipe">Recipes</a>
+            <a href="/costing">Food Costings</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- ABOUT INTRO -->
+        <section class="about-section">
+            <h1>About Kusina Kita</h1>
+            <article>
+                <p> W<br>elcome to Kusina Kita — your home for delicious, easy-to-follow Filipino recipes. <br>
+                    we offer easy access to any kinds of recipe and our mission is to bring authentic<br>
+                    homemade flavors to your kitchen while keeping every dish simple, heartwarming, and true to our
+                    roots.</p>
+
+            </article>
+            <svg id="aboutLogo" width="150" height="150" viewBox="0 0 100 100" style="display:block; margin:20px auto;">
+                <circle id="logoShape" cx="50" cy="50" r="40" fill="#2a3f3f" />
+            </svg>
+            <div>
+                <button onclick="toggleLogo()">Show/Hide Sampler</button>
+            </div>
+        </section>
+
+        <!-- COMPANY PROFILE -->
+        <section id="company-profile" class="about-section">
+            <h2>Our Company Profile</h2>
+            <p>Learn more about Kusina Kita through our official company brochure below:</p>
+            <iframe src="/aboutpdf" width="100%" height="500px" style="border:1px solid #ccc;"></iframe>
+        </section>
+
+        <!-- STORE SHOWCASE -->
+        <section id="store-showcase" class=" about-section">
+            <h2>Welcome to Kusina Kita Stores!</h2>
+            <p>Explore our recipe collections and see how we connect communities through food.</p>
+            <iframe src="/frames" width="900" height="400"></iframe>
+        </section>
+
+        <!-- MEDIA SECTION -->
+        <section id="media" class="about-section">
+            <h2>Your ads here: </h2>
+            <video width="350" controls>
+                <source src="/static/assets/vid1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <div class="audio-player">
+                <audio id="audio" src="/static/assets/lobby_sounds.wav"></audio>
+                <button id="playBtn">Play</button>
+                <div class="progress-container">
+                    <div id="progress"></div>
+                </div>
+                <span id="progressPercent">0%</span>
+                <p id="hotel" style="cursor:pointer" onclick="addStar(this)">Rate Our Page!</p>
+                <p id="clear" style="cursor:pointer" onclick="removeStars()">Clear</p>
+                <template id="star">
+                    <img src="/static/assets/stars2.png" alt="Gold Star" width="25" height="25">
+                </template>
+            </div>
+        </section>
+
+        <!-- SOCIAL & RATING -->
+        <section id="socials">
+            <h2>Follow and Rate Us!</h2>
+            <img src="/static/assets/imgmap.jpg" alt="Social Media Banner" usemap="#socialmap"
+                style="max-width:600px; width:100%; border-radius:10px;">
+            <map name="socialmap">
+                <area shape="rect" coords="0,0,300,400" href="https://www.tiktok.com/@yourusername" target="_blank"
+                    alt="TikTok">
+                <area shape="rect" coords="300,0,600,400" href="https://www.instagram.com/yourusername" target="_blank"
+                    alt="Instagram">
+            </map>
+
+        </section>
+
+        <section class="sponsored-brands">
+            <h2>Sponsored by Our Trusted Brands</h2>
+            <div class="brand-container">
+                <div class="brand">
+                    <a
+                        href="https://www.knorr.com/ph/home.html?gclsrc=aw.ds&gad_source=1&gad_campaignid=11374000770&gbraid=0AAAAADltN04As456tE2Qv0GUh3nVINkGz&gclid=CjwKCAjwmNLHBhA4EiwA3ts3mYmGzqoZ1A9Ak6vnaHAoR-pe0irr-IA1vF5W4bQL6NzBLBo_N7WCTRoCA5cQAvD_BwE">
+                        <img src="/static/assets/knorr.png" alt="Knorr Logo">
+                    </a>
+                    <p>Discover nutritious recipes made more delicious with Knorr! Bouillon, soups, recipes, mixes, and
+                        seasoning - we have them all to level up your dishes.</p>
+
+                </div>
+                <div class="brand">
+                    <a href="https://nutriasia.com/brands/ufc/">
+                        <img src="/static/assets/ufc.png" alt="UFC Ketchup Logo">
+                    </a>
+                    <p>Made from a unique blend of bananas, spices, and seasonings to create a signature "tamis-anghang"
+                        (sweet-spicy) flavor.</p>
+                </div>
+                <div class="brand">
+                    <a href="https://nutriasia.com/brands/datu-puti/">
+                        <img src="/static/assets/soysa.png" alt="Soy Sauce Logo">
+                    </a>
+                    <p>The perfect balance of salt and savor.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Kusina Kita | All Rights Reserved</p>
+    </footer>
+
+    <button id="backToTop" title="Go to top">↑</button>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Back to top button
+        window.onscroll = function () {
+            let button = document.getElementById("backToTop");
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                button.style.display = "block";
+            } else {
+                button.style.display = "none";
+            }
+        };
+        document.getElementById("backToTop").onclick = function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Logo animation
+        function toggleLogo() {
+            const logo = document.getElementById("aboutLogo");
+            logo.style.display = (logo.style.display === "none") ? "block" : "none";
+        }
+        function changeLogoColor() {
+            const shape = document.getElementById("logoShape");
+            shape.setAttribute("fill", shape.getAttribute("fill") === "#2a3f3f" ? "#89c07e" : "#2a3f3f");
+        }
+
+        // Audio player progress
+        const audio = document.getElementById("audio");
+        const playBtn = document.getElementById("playBtn");
+        const progress = document.getElementById("progress");
+        const progressPercent = document.getElementById("progressPercent");
+
+        playBtn.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = "Pause";
+            } else {
+                audio.pause();
+                playBtn.textContent = "Play";
+            }
+        });
+
+        audio.addEventListener("timeupdate", () => {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progress.style.width = percent + "%";
+            progressPercent.textContent = percent.toFixed(0) + "%";
+        });
+
+        // Email dialog
+        function showEmailDialog() {
+            const message = "You can email us at: example@gmail.com\n\nWould you like to open your email client?";
+            if (confirm(message)) {
+                window.location.href = "mailto:example@gmail.com";
+            } else {
+                alert("No problem! You can reach us anytime.");
+            }
+        }
+
+        // Star rating
+        function addStar(hotel) {
+            const temp = document.getElementById("star");
+            const copy = temp.content.cloneNode(true);
+            hotel.appendChild(copy);
+        }
+        function removeStars() {
+            const hotel = document.getElementById("hotel");
+            while (hotel.childElementCount > 0) {
+                hotel.removeChild(hotel.lastChild);
+            }
+        }
+    </script>
+</body>
+
+</html>

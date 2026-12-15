@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kusina Kita - Recipes</title>
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #e0e8e2;
+            /* soft neutral background */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #467750;
+            /* main text color */
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #467750;
+            /* dark green header */
+            padding: 20px 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            height: 100px;
+            position: absolute;
+            top: -20px;
+            left: 5px;
+            border-radius: 10px;
+        }
+
+        nav {
+            margin-right: 800px;
+            /* aligns links to right */
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e0e8e2;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f0cd6e;
+        }
+
+        #darkModeToggle {
+            background-color: #89c07e;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        #darkModeToggle:hover {
+            background-color: #70a063;
+            transform: scale(1.05);
+        }
+
+        main {
+            padding-top: 140px;
+            /* space for fixed header */
+            text-align: center;
+            flex: 1;
+        }
+
+        main h2 {
+            color: #467750;
+            margin-bottom: 10px;
+        }
+
+        main p {
+            color: #467750;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        section.recipe {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 60px auto;
+            text-align: justify;
+            line-height: 1.6;
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        section.recipe:hover {
+            transform: translateY(-5px);
+        }
+
+        .recipe img {
+            width: 350px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .recipe img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .recipe-details h3 {
+            color: #f0cd6e;
+            /* gold headings */
+        }
+
+        .recipe-details h4 {
+            margin-top: 15px;
+            color: #467750;
+        }
+
+        .recipe-details ul,
+        .recipe-details ol {
+            margin-left: 20px;
+            text-align: left;
+        }
+
+        footer {
+            background-color: #467750;
+            text-align: center;
+            padding: 15px 0;
+            color: #e0e8e2;
+            font-size: 14px;
+            margin-top: 30px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            font-size: 18px;
+            background-color: #89c07e;
+            color: white;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 12px 16px;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        #backToTop:hover {
+            background-color: #70a063;
+            transform: scale(1.1);
+        }
+
+        /* 🌙 Dark mode */
+        body.dark-mode {
+            background-color: #1e1e1e;
+            color: #f0f0f0;
+        }
+
+        body.dark-mode header {
+            background-color: #111;
+        }
+
+        body.dark-mode footer {
+            background-color: #111;
+            color: #ccc;
+        }
+
+        body.dark-mode section.recipe {
+            background-color: #2a2a2a;
+        }
+
+        strong,
+        em {
+            background-color: 467750;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="top-bar">
+            <h1>
+                <a href="/">
+                    <img src="/static/assets/logoW.png" alt="Website Logo" class="logo">
+                </a>
+            </h1>
+        </div>
+        <nav>
+            <a href="/costing">Cost List</a>
+            <a href="/about">About Us</a>
+            <button id="darkModeToggle">🌙 Dark Mode</button>
+        </nav>
+    </header>
+    
+
+    <main>
+        <h2>Recipes</h2>
+        <p>Explore our best recipes and discover new flavors every day!</p>
+
+        <section class="recipe" id="kaldereta">
+            <a>
+                <img src="/static/assets/kaldereta.jpg" alt="Kalderetang Baka">
+                <video width="350" controls>
+                    <source src="/static/assets/kalderetang.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </a>
+
+            <div class="recipe-details">
+                <h3>Kalderetang Baka</h3>
+                <p>Kalderetang Baka is a rich and savory Filipino beef stew cooked in tomato sauce with potatoes,
+                    carrots, and bell peppers. It’s a comforting dish often served on special occasions or family
+                    gatherings.</p>
+
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>1 kg beef (preferably brisket or chuck), cut into cubes</li>
+                    <li>2 tbsp cooking oil</li>
+                    <li>1 medium onion, chopped</li>
+                    <li>4 cloves garlic, minced</li>
+                    <li>2 medium tomatoes, chopped (optional if using tomato sauce)</li>
+                    <li>1 cup tomato sauce</li>
+                    <li>2 tbsp liver spread (optional but adds richness)</li>
+                    <li>1 cup beef broth or water</li>
+                    <li>1 large potato, cubed</li>
+                    <li>1 large carrot, sliced</li>
+                    <li>1 red bell pepper, sliced</li>
+                    <li>1 green bell pepper, sliced</li>
+                    <li>1 cup green peas (optional)</li>
+                    <li>2 tbsp soy sauce</li>
+                    <li>1 tbsp vinegar (optional)</li>
+                    <li>Salt and pepper to taste</li>
+                    <li>1 tsp sugar (optional, to balance the flavor)</li>
+                </ul>
+
+                <h4>Steps:</h4>
+                <ol>
+                    <li><strong>Sear the beef:</strong> Heat oil in a pan. Add the beef cubes and sear until browned on
+                        all sides. Remove and set aside.</li>
+                    <li><strong>Sauté aromatics:</strong> In the same pan, sauté garlic and onion until fragrant and
+                        translucent.</li>
+                    <li><strong>Add tomatoes and seasonings:</strong> Add chopped tomatoes (if using) and cook until
+                        soft. Then add soy sauce, vinegar, and tomato sauce. Mix well.</li>
+                    <li><strong>Simmer the beef:</strong> Add back the beef cubes and pour in the beef broth or water.
+                        Cover and simmer for 1 to 1½ hours, or until the beef becomes tender.</li>
+                    <li><strong>Add vegetables:</strong> Once the beef is tender, add potatoes and carrots. Cook until
+                        soft.</li>
+                    <li><strong>Add bell peppers and liver spread:</strong> Stir in liver spread, red and green bell
+                        peppers, and green peas. Simmer for another 5 minutes until the sauce thickens.</li>
+                    <li><strong>Season and serve:</strong> Add salt, pepper, and sugar to taste. Mix well and serve hot
+                        with steamed rice.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="recipe" id="tinola">
+            <a>
+                <img src="/static/assets/tinola.jpg" alt="Tinolang Manok">
+                <video width="350" controls>
+                    <source src="/static/assets/tinolang.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </a>
+            <div class="recipe-details">
+                <h3>Tinolang Manok</h3>
+                <p>Tinolang Manok is a comforting Filipino chicken soup made with green papaya, chili leaves, and
+                    ginger. The broth is light and flavorful — perfect for cold days or when you’re under the weather.
+                </p>
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>1 whole chicken, cut into serving pieces</li>
+                    <li>2 tbsp cooking oil</li>
+                    <li>1 thumb-sized ginger, sliced</li>
+                    <li>1 medium onion, chopped</li>
+                    <li>4 cloves garlic, minced</li>
+                    <li>4 cups water or chicken broth</li>
+                    <li>1 small green papaya, sliced</li>
+                    <li>1 bunch chili leaves or malunggay</li>
+                    <li>Fish sauce, salt, and pepper to taste</li>
+                </ul>
+                <h4>Steps:</h4>
+                <ol>
+                    <li>Sauté garlic, onion, and ginger until fragrant.</li>
+                    <li>Add chicken pieces and cook until lightly browned.</li>
+                    <li>Pour water or broth; simmer until chicken is tender.</li>
+                    <li>Add papaya and cook until soft.</li>
+                    <li>Season with fish sauce, salt, and pepper.</li>
+                    <li>Stir in chili leaves and serve hot.</li>
+                </ol>
+            </div>
+        </section>
+
+
+        <section class="recipe" id="adobom">
+            <a href="https://www.youtube.com/watch?v=FWjp0ieChzs">
+                <img src="/static/assets/adobo.jpg" alt="Adobong Manok">
+                <video width="350" controls>
+                    <source src="/static/assets/adobong.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+            </a>
+            <div class="recipe-details">
+                <h3>Adobong Manok</h3>
+                <p>Adobong Manok is a classic Filipino dish made by simmering chicken in soy sauce, vinegar, garlic, and
+                    bay leaves. It’s savory, tangy, and best enjoyed with steamed rice.</p>
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>1 kg chicken, cut into pieces</li>
+                    <li>1/2 cup soy sauce</li>
+                    <li>1/4 cup vinegar</li>
+                    <li>6 cloves garlic, crushed</li>
+                    <li>2 bay leaves</li>
+                    <li>1/2 tsp peppercorns</li>
+                    <li>1 tbsp sugar (optional)</li>
+                    <li>1 cup water</li>
+                    <li>2 tbsp cooking oil</li>
+                </ul>
+                <h4>Steps:</h4>
+                <ol>
+                    <li>Combine chicken, soy sauce, vinegar, garlic, and bay leaves; marinate for 30 minutes.</li>
+                    <li>Sauté marinated chicken with oil until browned.</li>
+                    <li>Add marinade and water; simmer until chicken is tender.</li>
+                    <li>Let sauce reduce until thick. Serve with rice.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="recipe" id="tilaps">
+            <a href="https://www.youtube.com/watch?v=O8m4VjMgTjY">
+                <img src="/static/assets/tilapia.jpg" alt="Sarciadong Tilapia">
+                <video width="350" controls>
+                    <source src="/static/assets/sarciadong.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+
+            </a>
+            <div class="recipe-details">
+                <h3>Sarciadong Tilapia</h3>
+                <p>Sarciadong Tilapia is a flavorful Filipino dish featuring fried tilapia topped with tomato and egg
+                    sauce. It’s a quick and satisfying meal.</p>
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>2 tilapia, cleaned</li>
+                    <li>2 medium tomatoes, chopped</li>
+                    <li>1 medium onion, chopped</li>
+                    <li>3 cloves garlic, minced</li>
+                    <li>2 eggs, beaten</li>
+                    <li>Salt and pepper to taste</li>
+                    <li>Cooking oil for frying</li>
+                </ul>
+                <h4>Steps:</h4>
+                <ol>
+                    <li>Season fish with salt and fry until golden. Set aside.</li>
+                    <li>Sauté garlic, onion, and tomatoes.</li>
+                    <li>Add water and simmer for a few minutes.</li>
+                    <li>Pour in beaten eggs and stir lightly.</li>
+                    <li>Add fried fish, simmer briefly, and serve.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="recipe" id="nilaga">
+            <a href="https://www.youtube.com/watch?v=dqtslBVdQ2Q">
+                <img src="/static/assets/nilaga.jpg" alt="Nilagang Baka">
+                <video width="350" controls>
+                    <source src="/static/assets/nilagang.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+            </a>
+            <div class="recipe-details">
+                <h3>Nilagang Baka</h3>
+                <p>Nilagang Baka is a simple Filipino boiled beef soup with vegetables like cabbage, potatoes, and corn
+                    — warm, hearty, and perfect for rainy days.</p>
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>1 kg beef shank or ribs</li>
+                    <li>6 cups water</li>
+                    <li>1 onion, quartered</li>
+                    <li>1 corn on the cob, cut into pieces</li>
+                    <li>2 potatoes, peeled and quartered</li>
+                    <li>1 small cabbage, sliced</li>
+                    <li>Salt and pepper to taste</li>
+                </ul>
+                <h4>Steps:</h4>
+                <ol>
+                    <li>Boil beef in water with onion until tender.</li>
+                    <li>Add corn and potatoes; cook until soft.</li>
+                    <li>Add cabbage, season with salt and pepper, and serve hot.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="recipe" id="bulalo">
+            <a href="https://www.youtube.com/watch?v=jGM9auGGJLQ">
+                <img src="/static/assets/bulalo.jpg" alt="Bulalo">
+                <video width="350" controls>
+                    <source src="/static/assets/bulalong.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </a>
+            <div class="recipe-details">
+                <h3>Bulalo</h3>
+                <p>Bulalo is a Filipino beef shank soup with bone marrow, cooked slowly to bring out rich, flavorful
+                    broth — often served with corn and cabbage.</p>
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>1 kg beef shank with bone marrow</li>
+                    <li>8 cups water</li>
+                    <li>1 onion, quartered</li>
+                    <li>1 corn on the cob, sliced</li>
+                    <li>2 potatoes, peeled and quartered</li>
+                    <li>1 small cabbage, chopped</li>
+                    <li>Salt and pepper to taste</li>
+                </ul>
+                <h4>Steps:</h4>
+                <ol>
+                    <li>Boil beef shank with onion until tender.</li>
+                    <li>Remove scum, then add corn and potatoes.</li>
+                    <li>Cook until vegetables are soft.</li>
+                    <li>Add cabbage, season to taste, and serve hot.</li>
+                </ol>
+            </div>
+        </section>
+
+        <h1> Fun Facts</h1>
+
+        <hr>
+
+        <ruby>
+
+            <rb> رينديل </rb>
+            <rt> Ku si na</rt>
+            <rtc>Kusina</rtc><br>
+
+        </ruby>
+
+        <article>
+            <h2>Page Level:</h2> Page level:
+            <meter min="0" low="15" high="50" max="100" optimum="100" value="40">40%</meter>
+            <details>
+                <summary>Click this.</summary>
+                In the Philippines, <em> term “kusina” refers to the kitchen, </em> the heart of every Filipino home. It
+                is more than
+                just a place to cook—it is where <mark> families</mark> gather, share stories, and pass <del>doen</del>
+                (down) culinary traditions from one generation to the next. The Filipino kusina reflects the country’s
+                rich cooking heritage, often featuring techniques like sautéing, stewing, grilling, and steaming,
+                using local ingredients such as rice, seafood, pork, chicken, vegetables, and unique flavors like
+                bagoong and calamansi.
+                <pre>
+   333   333
+  33333 33333
+ 3333333333333
+ 333333333333333
+ 333333333333333
+  3333333333333
+   33333333333
+    333333333
+     333333
+      3333
+       33
+</pre>
+
+
+
+            </details>
+        </article>
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Kusina Kita | All Rights Reserved</p>
+    </footer>
+
+    <button id="backToTop" title="Go to top">↑</button>
+
+    <script>
+        // Back to top button
+        window.onscroll = function () {
+            let button = document.getElementById("backToTop");
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                button.style.display = "block";
+            } else {
+                button.style.display = "none";
+            }
+        };
+        document.getElementById("backToTop").onclick = function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Dark mode toggle
+        const toggleBtn = document.getElementById('darkModeToggle');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            toggleBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
+        });
+    </script>
+</body>
+
+</html>

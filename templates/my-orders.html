@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #e0e8e2;
+      color: #467750;
+      padding: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+
+    th {
+      background: #467750;
+      color: #f0cd6e;
+      text-align: left;
+    }
+
+    .empty {
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    a {
+      color: #467750;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>My Orders</h2>
+<a href="/">← Back to Shop</a>
+
+{% if orders|length == 0 %}
+  <div class="empty">You have no orders yet.</div>
+{% else %}
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Items</th>
+    <th>Total</th>
+    <th>Note</th>
+    <th>Status</th>
+    <th>Date</th>
+  </tr>
+
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.id }}</td>
+
+    <td>
+      {% for key, item in order["items"].items() %}
+        <strong>{{ item.title }}</strong><br>
+        Qty: {{ item.qty }}<br><br>
+      {% endfor %}
+    </td>
+
+    <td>₱{{ "%.2f"|format(order.total) }}</td>
+
+    <td>{{ order.note if order.note else "-" }}</td>
+
+    <td>{{ order.status }}</td>
+
+    <td>{{ order.created_at }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+</body>
+</html>

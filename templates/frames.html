@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Store Views Carousel</title>
+    <style>
+        /* Carousel container */
+        .carousel-container {
+            max-width: 900px;
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        /* Track with images */
+        .carousel-track {
+            display: flex;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        /* Each image box */
+        .image-box {
+            min-width: 100%;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .image-box img:hover {
+            transform: scale(1.05);
+        }
+
+        .image-box p {
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Navigation buttons */
+        .prev-btn,
+        .next-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(70, 119, 80, 0.7);
+            border: none;
+            color: #fff;
+            font-size: 30px;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .prev-btn {
+            left: 10px;
+        }
+
+        .next-btn {
+            right: 10px;
+        }
+
+        .prev-btn:hover,
+        .next-btn:hover {
+            background-color: rgba(70, 119, 80, 1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="carousel-container">
+        <button class="prev-btn">&#10094;</button>
+        <div class="carousel-track">
+            <div class="image-box"><img src="/static/assets/place1.jpg" alt="Sto Tomas">
+                <p>Sto Tomas</p>
+            </div>
+            <div class="image-box"><img src="/static/assets/place2.jpg" alt="Calamba">
+                <p>Calamba</p>
+            </div>
+            <div class="image-box"><img src="/static/assets/place3.jpg" alt="Manila">
+                <p>Manila</p>
+            </div>
+            <div class="image-box"><img src="/static/assets/place4.jpg" alt="Makati">
+                <p>Makati</p>
+            </div>
+            <div class="image-box"><img src="/static/assets/place5.jpg" alt="Cebu">
+                <p>Cebu</p>
+            </div>
+        </div>
+        <button class="next-btn">&#10095;</button>
+    </section>
+
+    <script>
+        const track = document.querySelector('.carousel-track');
+        const slides = Array.from(track.children);
+        const nextBtn = document.querySelector('.next-btn');
+        const prevBtn = document.querySelector('.prev-btn');
+        let index = 0;
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            index = (index + 1) % slides.length;
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            index = (index - 1 + slides.length) % slides.length;
+            updateCarousel();
+        });
+    </script>
+
+</body>
+
+</html>

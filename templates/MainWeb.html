@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kusina Kita</title>
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #e0e8e2;
+            /* Soft, neutral background */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #467750;
+            /* Main text color */
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #467750;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        h3 {
+            font-family: 'Lora', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #f0cd6e;
+            /* Highlight gold color */
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            height: 100px;
+            border-radius: 8px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #467750;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+        }
+
+        .logo {
+            height: 60px;
+            /* smaller = better on mobile */
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            /* allows wrapping on small screens */
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e0e8e2;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #f0cd6e;
+        }
+
+        main {
+            padding-top: 140px;
+            /* space for fixed header */
+            text-align: center;
+            flex: 1;
+        }
+
+        main h2 {
+            color: #467750;
+            margin-bottom: 10px;
+        }
+
+        main p {
+            color: #467750;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        footer {
+            background-color: #467750;
+            text-align: center;
+            padding: 15px 0;
+            color: #e0e8e2;
+            font-size: 14px;
+            margin-top: 30px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            font-size: 18px;
+            background-color: #89c07e;
+            color: #ffffff;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 12px 16px;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        #backToTop:hover {
+            background-color: #70a063;
+            transform: scale(1.1);
+        }
+
+        section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 900px;
+            margin: 60px auto;
+            text-align: justify;
+            line-height: 1.6;
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        section img {
+            width: 300px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        section img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        aside {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 250px;
+        }
+
+        aside img {
+            width: 250px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        aside img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        aside h3 {
+            margin-top: 10px;
+            font-size: 22px;
+            color: #f0cd6e;
+        }
+
+        /* Typography Enhancements */
+        p b {
+            color: #467750;
+        }
+
+        p i {
+            color: #89c07e;
+        }
+
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-right {
+            margin-right: 100px;
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+        }
+
+        /* ===== MOBILE NAV FIX (MainWeb) ===== */
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                align-items: center;
+                padding: 12px 16px;
+            }
+
+            nav.header-right {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                /* 🔥 centers ALL nav items */
+                align-items: center;
+                gap: 12px;
+                margin: 0;
+                /* 🔥 overrides desktop spacing */
+            }
+
+            nav.header-right a,
+            nav.header-right span {
+                font-size: 14px;
+                white-space: nowrap;
+            }
+
+            main {
+                padding-top: 180px;
+                /* space for stacked header */
+            }
+        }
+
+
+        section {
+            flex-direction: column;
+            text-align: left;
+        }
+
+        section img,
+        aside img {
+            width: 100%;
+            height: auto;
+        }
+
+        aside {
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        p {
+            font-size: 15px;
+        }
+
+        footer {
+            font-size: 13px;
+            padding: 12px;
+        }
+    
+        
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="header-left">
+            <img src="/static/assets/logoW.png" alt="Kusina Kita Logo" class="logo" onclick="goToBottom()">
+        </div>
+
+        <nav class="header-right">
+
+            <a href="/">Home</a>
+            <a href="/recipe">Recipes</a>
+            <a href="/about">About</a>
+
+            {% if session.username %}
+            <span style="color:#f0cd6e; font-weight:bold;">
+                Hi, {{ session.username }}
+            </span>
+
+            <a href="/cart" style="position:relative;">
+                Cart 🛒
+                <span id="cartCount" style="
+                    position:absolute;
+                    top:-6px;
+                    right:-10px;
+                    background:#ff6b6b;
+                    color:white;
+                    border-radius:50%;
+                    width:20px;
+                    height:20px;
+                    font-size:12px;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-weight:bold;
+                    ">
+                    0
+                </span>
+            </a>
+            <a href="/my-orders">My Orders</a>
+
+            {% if session.role == "admin" %}
+            <a href="/admin/orders" style="color:#f0cd6e;">Admin</a>
+            {% endif %}
+
+            <a href="/logout" style="color:#e0e8e2;">Logout</a>
+
+            {% else %}
+            <a href="/login">Log in</a>
+            <a href="/register">Register</a>
+            <a href="/cart">Cart 🛒</a>
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <main>
+        <h1>Delicious Recipes in the Philippines!</h1>
+        <p>Explore our best dishes and discover new flavors every day!<br>
+            (Click Image for steps and procedure.)</p>
+        <p></p>
+
+        <h2>Delicious Filipino Recipes</h2>
+
+        <section>
+            <aside>
+                <a href="recipe.html#kaldereta">
+                    <img src="/static/assets/kaldereta.jpg" alt="Kalderetang Baka">
+                </a>
+                <h3>Kalderetang Baka</h3>
+            </aside>
+            <p><b>Kalderetang Baka</b> is a classic Filipino beef stew made with tender beef chunks simmered in a rich
+                tomato sauce. It’s usually cooked with potatoes, carrots, bell peppers, and liver spread, giving it a
+                savory and slightly creamy taste. This dish is perfect for special occasions and family gatherings.</p>
+        </section>
+
+        <section>
+            <aside>
+                <a href="recipe.html#tinola">
+                    <img src="/static/assets/tinola.jpg" alt="Tinolang Manok">
+                </a>
+                <h3>Tinolang Manok</h3>
+            </aside>
+            <p> <b>Tinolang Manok </b> a comforting Filipino chicken soup made with green papaya, chili leaves, and
+                ginger. The broth is light and flavorful, often served as a main dish during cold weather or when
+                someone is feeling under the weather. It’s a staple in many Filipino households for its warmth and
+                nutrition.</p>
+        </section>
+
+        <section>
+            <aside>
+                <a href="recipe.html#adobom">
+                    <img src="/static/assets/adobo.jpg" alt="Adobong Manok">
+                </a>
+                <h3>Adobong Manok</h3>
+            </aside>
+            <p><b>Adobong Manok</b> is one of the most famous Filipino dishes, made by simmering chicken in a mixture of
+                soy sauce, vinegar, garlic, and bay leaves. The result is a tender and flavorful dish that balances
+                salty, tangy, and savory notes. It’s often enjoyed with steamed rice and sometimes paired with
+                hard-boiled eggs.</p>
+        </section>
+
+        <section>
+            <aside>
+                <a href="recipe.html#tilaps">
+                    <img src="/static/assets/tilapia.jpg" alt="Sarciadong Tilapia">
+                </a>
+                <h3>Sarciadong Tilapia</h3>
+            </aside>
+            <p><i><b>Sarciadong Tilapia </b></i> is a Filipino dish featuring fried tilapia topped with a rich tomato
+                and egg sauce. It’s both simple and flavorful, combining the crispiness of fried fish with the tanginess
+                of sautéed tomatoes, onions, and garlic. This dish is commonly served as a quick and satisfying
+                home-cooked meal.</p>
+        </section>
+
+        <section>
+            <aside>
+                <a href="recipe.html#nilaga">
+                    <img src="/static/assets/nilaga.jpg" alt="Nilagang baka">
+                </a>
+                <h3>Nilagang Baka</h3>
+            </aside>
+            <p><b> Nilagang Baka</b> is a Filipino boiled beef soup with vegetables like cabbage, potatoes, and corn. It
+                has a mild and savory broth that highlights the natural flavor of the beef. It’s a comforting meal often
+                served during cold or rainy days, perfect for sharing with the whole family.</p>
+        </section>
+
+        <section>
+            <aside>
+                <a href="recipe.html#bulalo">
+                    <img src="/static/assets/bulalo.jpg" alt="Bulalo">
+                </a>
+                <h3>Bulalo</h3>
+            </aside>
+            <p><b>Bulalo</b> is a famous Filipino beef shank soup known for its rich, flavorful broth and tender meat.
+                It’s cooked slowly to extract the marrow and create a hearty, savory soup often served with corn,
+                cabbage, and potatoes. Bulalo is a favorite dish in many Filipino provinces, especially Tagaytay and
+                Batangas.</p>
+        </section>
+    </main>
+
+    <footer id="bottom">
+        <p>&copy; 2025 Kusina Kita | All Rights Reserved</p>
+    </footer>
+
+    <button id="backToTop" title="Go to top">↑</button>
+
+    <script>
+
+        async function updateCartCount() {
+            try {
+                const res = await fetch("/cart-count");
+                const data = await res.json();
+                const el = document.getElementById("cartCount");
+                if (el) el.textContent = data.count;
+            } catch (err) {
+                console.log("Cart count not available");
+            }
+        }
+
+        // Load count on page load
+        updateCartCount();
+
+        // Load count on pag  
+
+
+
+
+        // Show the button when user scrolls down 100px
+        window.onscroll = function () {
+            let button = document.getElementById("backToTop");
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                button.style.display = "block";
+            } else {
+                button.style.display = "none";
+            }
+        };
+
+        // Scroll smoothly to top when button is clicked
+        document.getElementById("backToTop").onclick = function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function goToBottom() {
+            window.scrollTo({
+                top: document.body.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <style>
+    body { font-family: Arial; background:#f4f7f4; padding:20px }
+    table { width:100%; border-collapse:collapse; background:white }
+    th, td { padding:10px; border:1px solid #ccc; text-align:left }
+    th { background:#467750; color:white }
+    select, button { padding:6px }
+
+.admin-orders-btn {
+  background: #467750;
+  color: #f0cd6e;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-left: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: all 0.25s ease;
+}
+
+.admin-orders-btn:hover {
+  background: #355f41;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+  </style>
+</head>
+<body>
+
+<h2>Admin Orders Dashboard</h2>
+<h2> 
+  <a href="/orders" class="admin-orders-btn">ORDERS</a>
+</h2>
+
+<table>
+  <tr>
+    <th>Order ID</th>
+    <th>User</th>
+    <th>Total</th>
+    <th>Status</th>
+    <th>Update</th>
+  </tr>
+
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.username }}</td>
+    <td>₱{{ order.total }}</td>
+    <td>{{ order.status }}</td>
+    <td>
+      <form method="POST" action="/admin/update-status/{{ order.id }}">
+        <select name="status">
+          <option value="pending">pending</option>
+          <option value="approved">approved</option>
+          <option value="completed">completed</option>
+          <option value="cancelled">cancelled</option>
+        </select>
+        <button type="submit">Save</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>
