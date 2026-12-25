@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #e0e8e2;
+      color: #467750;
+      padding: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+
+    th {
+      background: #467750;
+      color: #f0cd6e;
+      text-align: left;
+    }
+
+    .empty {
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    a {
+      color: #467750;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>My Orders</h2>
+<a href="cart.html">← Back to Shop</a> | <a href="index.html">Home</a>
+
+<div id="ordersContainer"></div>
+
+<script>
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderOrders() {
+    const container = document.getElementById("ordersContainer");
+    const orders = JSON.parse(localStorage.getItem("kk_orders") || "[]");
+    const session = JSON.parse(localStorage.getItem("kk_session") || "null");
+    const filtered = (session && session.username)
+      ? orders.filter(o => !o.username || o.username === session.username)
+      : orders;
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="empty">You have no orders yet.</div>`;
+      return;
+    }
+
+    let html = `
+      <table style="margin-top:16px;">
+        <tr>
+          <th>ID</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Note</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+    `;
+
+    filtered.forEach(order => {
+      const itemsHtml = Object.values(order.items || {})
+        .map(it => `<strong>${escapeHtml(it.title)}</strong><br>Qty: ${Number(it.qty)}<br><br>`)
+        .join("");
+
+      html += `
+        <tr>
+          <td>${order.id}</td>
+          <td>${itemsHtml}</td>
+          <td>₱${Number(order.total || 0).toFixed(2)}</td>
+          <td>${order.note ? escapeHtml(order.note) : "-"}</td>
+          <td>${escapeHtml(order.status || "Pending")}</td>
+          <td>${escapeHtml(order.created_at || "")}</td>
+        </tr>
+      `;
+    });
+
+    html += `</table>`;
+    container.innerHTML = html;
+  }
+
+  renderOrders();
+</script>
+
+</body>
+</html>
