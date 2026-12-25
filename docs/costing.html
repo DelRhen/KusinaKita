@@ -2,265 +2,129 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kusina Kita</title>
-    <style>
-        body {
-            background-color: #ffffff;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            display: flex;
-            width: 100%;
-            align-items: left;
-            justify-content: space-between;
-            background-color: #2a3f3f;
-            padding: 40px 50px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            z-index: 1000;
-        }
-
-        .top-bar {
-            display: flex;
-            align-items: left;
-            justify-content: left;
-            position: relative;
-        }
-
-        .logo {
-            height: 120px;
-            position: absolute;
-            top: -40px;
-            left: 5px;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 20px;
-            color: #000000;
-        }
-
-        nav {
-            margin-right: 800px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #000000;
-            margin: 0 15px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #a8d5a2;
-        }
-
-        main {
-            padding-top: 140px;
-            text-align: center;
-            flex: 1;
-        }
-
-        footer {
-            background-color: #2a3f3f;
-            text-align: center;
-            padding: 15px 0;
-            color: #000000;
-            font-size: 14px;
-            margin-top: 30px;
-        }
-
-        #darkModeToggle {
-            background-color: #2a3f3f;
-            color: white;
-            border: none;
-            border-radius: 20px;
-            padding: 8px 15px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background-color 0.3s;
-        }
-
-        #darkModeToggle:hover {
-            background-color: #131b1b;
-        }
-
-        /* 🌿 Clean table style */
-        table {
-            width: 80%;
-            margin: 40px auto;
-            border-collapse: collapse;
-            background-color: #f7f9f8;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        thead {
-            background-color: #2a3f3f;
-            color: white;
-        }
-
-        th,
-        td {
-            padding: 15px;
-            text-align: center;
-        }
-
-        tbody tr:nth-child(even) {
-            background-color: #e8f0ed;
-        }
-
-        tbody tr:hover {
-            background-color: #d0e0db;
-        }
-
-        th {
-            font-size: 18px;
-        }
-
-        td {
-            font-size: 16px;
-            color: #333;
-        }
-
-        /* 🌙 Dark mode styles */
-        body.dark-mode {
-            background-color: #1e1e1e;
-            color: #f0f0f0;
-        }
-
-        body.dark-mode header,
-        body.dark-mode footer {
-            background-color: #111;
-            color: #ccc;
-        }
-
-        body.dark-mode table {
-            background-color: #2a2a2a;
-            color: #f0f0f0;
-        }
-
-        body.dark-mode thead {
-            background-color: #111;
-        }
-
-        body.dark-mode tbody tr:nth-child(even) {
-            background-color: #333;
-        }
-
-        body.dark-mode tbody tr:hover {
-            background-color: #444;
-        }
-
-        /* 🌓 Fix text color in dark mode */
-        body.dark-mode th,
-        body.dark-mode td,
-        body.dark-mode h2,
-        body.dark-mode p {
-            color: #f5f5f5;
-            /* light text for readability */
-        }
-
-        body.dark-mode a {
-            color: #a8d5a2;
-            /* soft green for links */
-        }
-
-        body.dark-mode a:hover {
-            color: #d0f0cc;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Costing — Kusina Kita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-    <header>
-        <div class="top-bar">
-            <h1>
-                <a href="index.html">
-                    <img src="assets/logoW.png" alt="Website Logo" class="logo">
-            </h1>
-            </a>
+  <!-- Floating Center Island Navbar -->
+  <div class="kk-island-wrap">
+    <nav class="navbar navbar-expand-lg kk-island-nav">
+      <div class="container-fluid px-1">
+        <a class="navbar-brand" href="index.html">
+          <img src="assets/logoW.png" alt="Kusina Kita Logo">
+          <span>Kusina Kita</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#kkNav"
+          aria-controls="kkNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="kkNav">
+          <ul class="navbar-nav align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="recipe.html">Recipes</a></li>
+            <li class="nav-item"><a class="nav-link active" href="costing.html">Costing</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><button id="darkModeToggle" class="btn btn-sm rounded-pill px-3 ms-lg-1" style="background: var(--kk-leaf); color: #1e3624; font-weight: 700;">🌙 Dark Mode</button></li>
+            <li class="nav-item">
+              <a class="nav-link kk-cart-pill" href="cart.html">
+                Cart 🛒 <span class="kk-cart-badge" id="cartCount" data-cart-count>0</span>
+              </a>
+            </li>
+          </ul>
         </div>
-        <nav>
-            <a href="recipe.html">Recipe</a>
-            <a href="about.html">About Us</a>
-            <button id="darkModeToggle">🌙 Dark Mode</button>
-        </nav>
-    </header>
+      </div>
+    </nav>
+  </div>
 
-    <main>
-        <h2>🍽️ Kusina Kita Costing</h2>
-        <p>Estimated costing and time for cooking!</p>
+  <!-- Parallax Header -->
+  <header class="kk-parallax-hero kk-hero-sm">
+    <div class="kk-parallax-bg" data-parallax="0.24" style="background-image: url('assets/tinola.jpg');"></div>
+    <div class="kk-parallax-overlay"></div>
+    <div class="container text-center kk-parallax-content">
+      <span class="kk-eyebrow">Budget Guide</span>
+      <h1 class="kk-hero-title">Kusina Kita <span>Food Costing</span></h1>
+      <p class="kk-hero-sub mb-0">Estimated ingredient costs and cooking times to help you plan every home-cooked meal.</p>
+    </div>
+  </header>
 
-        <table>
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 kk-reveal">
+        <div class="kk-table-wrap table-responsive">
+          <table class="table kk-table align-middle">
             <thead>
-                <tr>
-                    <th>Dish</th>
-                    <th>Price</th>
-                    <th>Cooking Time</th>
-                </tr>
+              <tr>
+                <th>Dish</th>
+                <th>Estimated Cost</th>
+                <th>Cooking Time</th>
+                <th class="text-end">Recipe</th>
+              </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>Kalderetang Baka</td>
-                    <td>₱450</td>
-                    <td>1 hour 15 mins</td>
-                </tr>
-                <tr>
-                    <td>Adobong Manok</td>
-                    <td>₱310</td>
-                    <td>45 mins</td>
-                </tr>
-                <tr>
-                    <td>Tinolang Manok</td>
-                    <td>₱300</td>
-                    <td>40 mins</td>
-                </tr>
-                <tr>
-                    <td>Sarciadong Tilapia</td>
-                    <td>₱350</td>
-                    <td>35 mins</td>
-                </tr>
-                <tr>
-                    <td>Nilagang Baka</td>
-                    <td>₱500</td>
-                    <td>1 hour</td>
-                </tr>
-                <tr>
-                    <td>Bulalo</td>
-                    <td>₱750</td>
-                    <td>1 hour 30 mins</td>
-                </tr>
+              <tr>
+                <td class="fw-semibold">Kalderetang Baka</td>
+                <td><span class="kk-badge-gold">₱450</span></td>
+                <td>1 hour 15 mins</td>
+                <td class="text-end"><a href="recipe.html#kaldereta" class="btn btn-sm btn-kk-green">View Recipe</a></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Adobong Manok</td>
+                <td><span class="kk-badge-gold">₱310</span></td>
+                <td>45 mins</td>
+                <td class="text-end"><a href="recipe.html#adobom" class="btn btn-sm btn-kk-green">View Recipe</a></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Tinolang Manok</td>
+                <td><span class="kk-badge-gold">₱300</span></td>
+                <td>40 mins</td>
+                <td class="text-end"><a href="recipe.html#tinola" class="btn btn-sm btn-kk-green">View Recipe</a></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Sarciadong Tilapia</td>
+                <td><span class="kk-badge-gold">₱350</span></td>
+                <td>35 mins</td>
+                <td class="text-end"><a href="recipe.html#tilaps" class="btn btn-sm btn-kk-green">View Recipe</a></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Nilagang Baka</td>
+                <td><span class="kk-badge-gold">₱500</span></td>
+                <td>1 hour</td>
+                <td class="text-end"><a href="recipe.html#nilaga" class="btn btn-sm btn-kk-green">View Recipe</a></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Bulalo</td>
+                <td><span class="kk-badge-gold">₱750</span></td>
+                <td>1 hour 30 mins</td>
+                <td class="text-end"><a href="recipe.html#bulalo" class="btn btn-sm btn-kk-green">View Recipe</a></td>
+              </tr>
             </tbody>
-        </table>
-    </main>
+          </table>
+        </div>
+        <p class="small text-center mt-3" style="color: var(--kk-muted);">
+          *Estimated costs may vary depending on local market prices and serving size.
+        </p>
+      </div>
+    </div>
+  </main>
 
-    <footer>
-        <p>&copy; 2025 Kusina Kita | All Rights Reserved</p>
-    </footer>
+  <footer class="kk-footer">
+    <div class="container text-center">
+      <p class="mb-0 small">&copy; 2025 Kusina Kita | All Rights Reserved</p>
+    </div>
+  </footer>
 
-    <script>
-        // Dark Mode Toggle
-        const toggleBtn = document.getElementById('darkModeToggle');
-        toggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            toggleBtn.textContent =
-                document.body.classList.contains('dark-mode')
-                    ? '☀️ Light Mode'
-                    : '🌙 Dark Mode';
-        });
-    </script>
+  <button id="backToTop" title="Go to top" aria-label="Back to top">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
 </body>
 
 </html>

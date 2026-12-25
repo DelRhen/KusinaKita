@@ -1,0 +1,522 @@
+/* ============================================
+   Kusina Kita — Unified Responsive Theme
+   Color Palette:
+     Primary Forest: #467750
+     Deep Pine:      #2f5437
+     Shadow Green:   #1e3624
+     Warm Gold:      #f0cd6e
+     Soft Gold:      #f8e5ac
+     Leaf Accent:    #89c07e
+     Soft Sage BG:   #e0e8e2
+     Card Surface:   #f6f9f6
+   ============================================ */
+
+:root {
+  --kk-green: #467750;
+  --kk-green-dark: #2f5437;
+  --kk-green-deep: #1e3624;
+  --kk-leaf: #89c07e;
+  --kk-gold: #f0cd6e;
+  --kk-gold-soft: #f8e5ac;
+  --kk-bg: #e0e8e2;
+  --kk-surface: #f6f9f6;
+  --kk-white: #ffffff;
+  --kk-text: #27442d;
+  --kk-muted: #517058;
+  --kk-danger: #d9534f;
+  --kk-shadow: 0 10px 30px rgba(30, 54, 36, 0.12);
+  --kk-shadow-lg: 0 18px 44px rgba(30, 54, 36, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--kk-bg);
+  color: var(--kk-text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .kk-serif {
+  font-family: "Lora", Georgia, serif;
+}
+
+main {
+  flex: 1;
+}
+
+/* ============================================
+   FLOATING CENTER ISLAND NAVBAR
+   ============================================ */
+.kk-island-wrap {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.kk-island-nav {
+  pointer-events: auto;
+  width: fit-content;
+  max-width: min(1080px, 100%);
+  background: rgba(54, 96, 63, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(240, 205, 110, 0.3);
+  border-radius: 999px;
+  padding: 8px 16px;
+  box-shadow: 0 12px 32px rgba(30, 54, 36, 0.26);
+  transition: transform 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease, padding 0.28s ease;
+}
+
+.kk-island-nav.scrolled {
+  background: rgba(42, 75, 49, 0.96);
+  box-shadow: 0 16px 38px rgba(20, 38, 24, 0.34);
+  padding: 6px 14px;
+}
+
+.kk-island-nav .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--kk-gold) !important;
+  font-family: "Lora", serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-right: 14px;
+  padding: 2px 4px;
+}
+
+.kk-island-nav .navbar-brand img {
+  height: 36px;
+  width: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(240, 205, 110, 0.55);
+}
+
+.kk-island-nav .nav-link {
+  color: #eef4ef !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 7px 12px !important;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.kk-island-nav .nav-link:hover,
+.kk-island-nav .nav-link.active {
+  color: var(--kk-gold) !important;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.kk-island-nav .navbar-toggler {
+  border: 1px solid rgba(240, 205, 110, 0.5);
+  border-radius: 999px;
+  padding: 5px 10px;
+}
+
+.kk-island-nav .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(240, 205, 110, 0.3);
+}
+
+.kk-island-nav .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23f0cd6e' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.d-contents {
+  display: contents;
+}
+
+.kk-cart-pill {
+  background: var(--kk-gold);
+  color: var(--kk-green-deep) !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.kk-cart-pill:hover {
+  background: var(--kk-gold-soft);
+  color: var(--kk-green-deep) !important;
+}
+
+.kk-cart-badge {
+  background: var(--kk-danger);
+  color: #fff;
+  border-radius: 999px;
+  min-width: 20px;
+  height: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.kk-user-chip {
+  color: var(--kk-gold);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+  .kk-island-nav {
+    width: 100%;
+    border-radius: 24px;
+    padding: 8px 16px;
+  }
+  .kk-island-nav .navbar-collapse {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .kk-island-nav .nav-link {
+    padding: 9px 14px !important;
+  }
+  .kk-cart-pill {
+    margin: 6px 0 2px;
+    width: fit-content;
+  }
+}
+
+/* Spacer for compact subpages without a full hero */
+.kk-page-offset {
+  padding-top: 108px;
+}
+
+/* ============================================
+   PARALLAX HERO & FEATURE BANDS
+   ============================================ */
+.kk-parallax-hero {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  padding: 130px 0 90px;
+  background-color: var(--kk-green-deep);
+}
+
+.kk-parallax-hero.kk-hero-sm {
+  min-height: 46vh;
+  padding: 130px 0 64px;
+}
+
+.kk-parallax-bg {
+  position: absolute;
+  inset: -16% 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  z-index: 0;
+}
+
+.kk-parallax-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 46, 30, 0.72) 0%,
+    rgba(47, 84, 55, 0.62) 55%,
+    rgba(24, 46, 30, 0.82) 100%
+  );
+  z-index: 1;
+}
+
+.kk-parallax-content {
+  position: relative;
+  z-index: 2;
+}
+
+.kk-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kk-gold);
+  background: rgba(240, 205, 110, 0.14);
+  border: 1px solid rgba(240, 205, 110, 0.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+}
+
+.kk-hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #fff;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.kk-hero-title span {
+  color: var(--kk-gold);
+}
+
+.kk-hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #e6efe8;
+  max-width: 650px;
+  margin: 18px auto 30px;
+}
+
+/* Mid-page parallax quote/CTA band */
+.kk-parallax-band {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0;
+  color: #fff;
+  background-color: var(--kk-green-dark);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-kk-gold {
+  background-color: var(--kk-gold);
+  color: var(--kk-green-deep);
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 24px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-kk-gold:hover {
+  background-color: var(--kk-gold-soft);
+  color: var(--kk-green-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.btn-kk-green {
+  background-color: var(--kk-green);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-kk-green:hover {
+  background-color: var(--kk-green-dark);
+  color: var(--kk-gold);
+  transform: translateY(-1px);
+}
+
+.btn-kk-outline {
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-kk-outline:hover {
+  background-color: #fff;
+  color: var(--kk-green-deep);
+}
+
+/* ============================================
+   CARDS & SURFACES
+   ============================================ */
+.kk-card {
+  background: var(--kk-white);
+  border: 1px solid rgba(70, 119, 80, 0.1);
+  border-radius: 20px;
+  box-shadow: var(--kk-shadow);
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.kk-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--kk-shadow-lg);
+}
+
+.kk-card-img-wrap {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--kk-green-deep);
+}
+
+.kk-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.kk-card:hover .kk-card-img-wrap img {
+  transform: scale(1.06);
+}
+
+.kk-section-title {
+  color: var(--kk-green-dark);
+  font-weight: 700;
+}
+
+.kk-section-sub {
+  color: var(--kk-muted);
+}
+
+.kk-badge-gold {
+  background-color: rgba(240, 205, 110, 0.28);
+  color: var(--kk-green-deep);
+  font-weight: 700;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+/* Reveal animation */
+.kk-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.kk-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+.kk-table-wrap {
+  background: var(--kk-white);
+  border-radius: 20px;
+  box-shadow: var(--kk-shadow);
+  overflow: hidden;
+}
+
+.kk-table {
+  margin-bottom: 0;
+}
+
+.kk-table thead th {
+  background-color: var(--kk-green);
+  color: var(--kk-gold);
+  font-weight: 700;
+  border: none;
+  padding: 15px 18px;
+}
+
+.kk-table tbody td {
+  padding: 14px 18px;
+  vertical-align: middle;
+  border-color: rgba(70, 119, 80, 0.12);
+}
+
+/* ============================================
+   FOOTER & BACK TO TOP
+   ============================================ */
+.kk-footer {
+  background-color: var(--kk-green-dark);
+  color: #dfe9e1;
+  padding: 36px 0 26px;
+  margin-top: 64px;
+  border-top: 3px solid rgba(240, 205, 110, 0.45);
+}
+
+.kk-footer a {
+  color: var(--kk-gold);
+  text-decoration: none;
+}
+
+.kk-footer a:hover {
+  text-decoration: underline;
+}
+
+#backToTop {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1040;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--kk-gold);
+  background: var(--kk-green-dark);
+  color: var(--kk-gold);
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: var(--kk-shadow-lg);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#backToTop:hover {
+  transform: translateY(-3px);
+  background: var(--kk-green);
+}
+
+/* ============================================
+   DARK MODE (for recipe / costing pages)
+   ============================================ */
+body.dark-mode {
+  --kk-bg: #17271b;
+  --kk-surface: #203526;
+  --kk-white: #223828;
+  --kk-text: #e6efe8;
+  --kk-muted: #b7ccb9;
+  background-color: var(--kk-bg);
+  color: var(--kk-text);
+}
+
+body.dark-mode .kk-section-title {
+  color: var(--kk-gold);
+}
+
+body.dark-mode .kk-card,
+body.dark-mode .kk-table-wrap {
+  background: var(--kk-white);
+  border-color: rgba(240, 205, 110, 0.16);
+}
+
+body.dark-mode .kk-table tbody td {
+  color: var(--kk-text);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--kk-text);
+}
+
+body.dark-mode .kk-badge-gold {
+  background: rgba(240, 205, 110, 0.2);
+  color: var(--kk-gold);
+}
+
+body.dark-mode details summary {
+  color: var(--kk-gold);
+}

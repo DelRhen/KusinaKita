@@ -2,510 +2,253 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kusina Kita</title>
-    <style>
-        /* Base Styles */
-        body {
-            background-color: #e0e8e2;
-            /* Soft, neutral background */
-            font-family: Arial, sans-serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            color: #467750;
-            /* Main text color */
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: #467750;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-            z-index: 1000;
-            border-bottom-left-radius: 10px;
-            border-bottom-right-radius: 10px;
-        }
-
-        h3 {
-            font-family: 'Lora', serif;
-            font-size: 28px;
-            font-weight: 600;
-            color: #f0cd6e;
-            /* Highlight gold color */
-        }
-
-        .top-bar {
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-
-        .logo {
-            height: 100px;
-            border-radius: 8px;
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: #467750;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-            z-index: 1000;
-        }
-
-        .logo {
-            height: 60px;
-            /* smaller = better on mobile */
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            /* allows wrapping on small screens */
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #e0e8e2;
-            font-weight: bold;
-            font-size: 15px;
-        }
-
-        nav a:hover {
-            color: #f0cd6e;
-        }
-
-        main {
-            padding-top: 140px;
-            /* space for fixed header */
-            text-align: center;
-            flex: 1;
-        }
-
-        main h2 {
-            color: #467750;
-            margin-bottom: 10px;
-        }
-
-        main p {
-            color: #467750;
-            font-size: 16px;
-            margin-bottom: 40px;
-        }
-
-        footer {
-            background-color: #467750;
-            text-align: center;
-            padding: 15px 0;
-            color: #e0e8e2;
-            font-size: 14px;
-            margin-top: 30px;
-            border-top-left-radius: 10px;
-            border-top-right-radius: 10px;
-        }
-
-        #backToTop {
-            display: none;
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 99;
-            font-size: 18px;
-            background-color: #89c07e;
-            color: #ffffff;
-            border: none;
-            outline: none;
-            cursor: pointer;
-            padding: 12px 16px;
-            border-radius: 50%;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-            transition: background-color 0.3s, transform 0.3s;
-        }
-
-        #backToTop:hover {
-            background-color: #70a063;
-            transform: scale(1.1);
-        }
-
-        section {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            max-width: 900px;
-            margin: 60px auto;
-            text-align: justify;
-            line-height: 1.6;
-            background-color: #f0f0f0;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
-        }
-
-        section:hover {
-            transform: translateY(-5px);
-        }
-
-        section img {
-            width: 300px;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        section img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        aside {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 250px;
-        }
-
-        aside img {
-            width: 250px;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 10px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
-        }
-
-        aside img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        aside h3 {
-            margin-top: 10px;
-            font-size: 22px;
-            color: #f0cd6e;
-        }
-
-        /* Typography Enhancements */
-        p b {
-            color: #467750;
-        }
-
-        p i {
-            color: #89c07e;
-        }
-
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .header-right {
-            margin-right: 100px;
-            display: flex;
-            gap: 20px;
-            font-size: 20px;
-        }
-
-        /* ===== MOBILE NAV FIX (MainWeb) ===== */
-        @media (max-width: 768px) {
-
-            header {
-                flex-direction: column;
-                align-items: center;
-                padding: 12px 16px;
-            }
-
-            nav.header-right {
-                width: 100%;
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                /* 🔥 centers ALL nav items */
-                align-items: center;
-                gap: 12px;
-                margin: 0;
-                /* 🔥 overrides desktop spacing */
-            }
-
-            nav.header-right a,
-            nav.header-right span {
-                font-size: 14px;
-                white-space: nowrap;
-            }
-
-            main {
-                padding-top: 180px;
-                /* space for stacked header */
-            }
-        }
-
-
-        section {
-            flex-direction: column;
-            text-align: left;
-        }
-
-        section img,
-        aside img {
-            width: 100%;
-            height: auto;
-        }
-
-        aside {
-            width: 100%;
-        }
-
-        h1 {
-            font-size: 24px;
-        }
-
-        h2 {
-            font-size: 20px;
-        }
-
-        p {
-            font-size: 15px;
-        }
-
-        footer {
-            font-size: 13px;
-            padding: 12px;
-        }
-    
-        
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kusina Kita — Authentic Filipino Recipes &amp; Kitchen Merch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-    <header>
+  <!-- Floating Center Island Navbar -->
+  <div class="kk-island-wrap">
+    <nav class="navbar navbar-expand-lg kk-island-nav">
+      <div class="container-fluid px-1">
+        <a class="navbar-brand" href="index.html">
+          <img src="assets/logoW.png" alt="Kusina Kita Logo">
+          <span>Kusina Kita</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#kkNav"
+          aria-controls="kkNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="kkNav">
+          <ul class="navbar-nav align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="recipe.html">Recipes</a></li>
+            <li class="nav-item"><a class="nav-link" href="costing.html">Costing</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item d-contents"><ul class="navbar-nav align-items-lg-center gap-lg-1" id="navAuth"></ul></li>
+            <li class="nav-item">
+              <a class="nav-link kk-cart-pill" href="cart.html">
+                Cart 🛒 <span class="kk-cart-badge" id="cartCount" data-cart-count>0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
 
-        <div class="header-left">
-            <img src="assets/logoW.png" alt="Kusina Kita Logo" class="logo" onclick="goToBottom()">
+  <!-- Parallax Hero -->
+  <header class="kk-parallax-hero">
+    <div class="kk-parallax-bg" data-parallax="0.28" style="background-image: url('assets/kaldereta.jpg');"></div>
+    <div class="kk-parallax-overlay"></div>
+    <div class="container text-center kk-parallax-content">
+      <span class="kk-eyebrow">Homegrown Filipino Kitchen</span>
+      <h1 class="kk-hero-title">Delicious Recipes from the <span>Philippines</span></h1>
+      <p class="kk-hero-sub">
+        Explore comforting heirloom dishes, step-by-step video guides, ingredient cost estimates, and locally made kitchen merchandise.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="#featured" class="btn btn-kk-gold">Explore Recipes</a>
+        <a href="cart.html" class="btn btn-kk-outline">Visit the Shop</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Featured Dishes Grid -->
+    <section id="featured" class="container py-5 my-3">
+      <div class="text-center mb-5 kk-reveal">
+        <span class="kk-badge-gold d-inline-block mb-2">Signature Dishes</span>
+        <h2 class="kk-section-title display-6">Classic Filipino Favorites</h2>
+        <p class="kk-section-sub mb-0">Click any dish below to view the full ingredients list, cooking steps, and video walkthrough.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4 kk-reveal">
+          <a href="recipe.html#kaldereta" class="text-decoration-none text-reset">
+            <article class="kk-card h-100">
+              <div class="kk-card-img-wrap">
+                <img src="assets/kaldereta.jpg" alt="Kalderetang Baka">
+              </div>
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h5 mb-0 fw-bold" style="color: var(--kk-green-dark);">Kalderetang Baka</h3>
+                  <span class="kk-badge-gold">1h 15m</span>
+                </div>
+                <p class="small mb-0" style="color: var(--kk-muted);">
+                  A classic Filipino beef stew made with tender beef chunks simmered in rich tomato sauce, potatoes, carrots, bell peppers, and savory liver spread — perfect for family gatherings.
+                </p>
+              </div>
+            </article>
+          </a>
         </div>
 
-        <nav class="header-right" id="mainNav">
+        <div class="col-12 col-md-6 col-lg-4 kk-reveal">
+          <a href="recipe.html#tinola" class="text-decoration-none text-reset">
+            <article class="kk-card h-100">
+              <div class="kk-card-img-wrap">
+                <img src="assets/tinola.jpg" alt="Tinolang Manok">
+              </div>
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h5 mb-0 fw-bold" style="color: var(--kk-green-dark);">Tinolang Manok</h3>
+                  <span class="kk-badge-gold">40m</span>
+                </div>
+                <p class="small mb-0" style="color: var(--kk-muted);">
+                  Tinolang Manok is a comforting Filipino chicken soup made with green papaya, chili leaves, and ginger. Its light, aromatic broth is a household favorite on cool days.
+                </p>
+              </div>
+            </article>
+          </a>
+        </div>
 
-            <a href="index.html">Home</a>
-            <a href="recipe.html">Recipes</a>
-            <a href="about.html">About</a>
+        <div class="col-12 col-md-6 col-lg-4 kk-reveal">
+          <a href="recipe.html#adobom" class="text-decoration-none text-reset">
+            <article class="kk-card h-100">
+              <div class="kk-card-img-wrap">
+                <img src="assets/adobo.jpg" alt="Adobong Manok">
+              </div>
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h5 mb-0 fw-bold" style="color: var(--kk-green-dark);">Adobong Manok</h3>
+                  <span class="kk-badge-gold">45m</span>
+                </div>
+                <p class="small mb-0" style="color: var(--kk-muted);">
+                  One of the most iconic Filipino dishes — chicken braised slowly in soy sauce, vinegar, garlic, and bay leaves for a rich balance of savory and tangy flavor.
+                </p>
+              </div>
+            </article>
+          </a>
+        </div>
 
-            <span id="navAuth"></span>
+        <div class="col-12 col-md-6 col-lg-4 kk-reveal">
+          <a href="recipe.html#tilaps" class="text-decoration-none text-reset">
+            <article class="kk-card h-100">
+              <div class="kk-card-img-wrap">
+                <img src="assets/tilapia.jpg" alt="Sarciadong Tilapia">
+              </div>
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h5 mb-0 fw-bold" style="color: var(--kk-green-dark);">Sarciadong Tilapia</h3>
+                  <span class="kk-badge-gold">35m</span>
+                </div>
+                <p class="small mb-0" style="color: var(--kk-muted);">
+                  Crispy fried tilapia topped with a tangy tomato-and-egg sauce made with sautéed garlic, onions, and ripe tomatoes. A quick and deeply satisfying home-cooked meal.
+                </p>
+              </div>
+            </article>
+          </a>
+        </div>
 
-            <a href="cart.html" style="position:relative;">
-                Cart 🛒
-                <span id="cartCount" style="
-                    position:absolute;
-                    top:-6px;
-                    right:-10px;
-                    background:#ff6b6b;
-                    color:white;
-                    border-radius:50%;
-                    width:20px;
-                    height:20px;
-                    font-size:12px;
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    font-weight:bold;
-                    ">
-                    0
-                </span>
-            </a>
+        <div class="col-12 col-md-6 col-lg-4 kk-reveal">
+          <a href="recipe.html#nilaga" class="text-decoration-none text-reset">
+            <article class="kk-card h-100">
+              <div class="kk-card-img-wrap">
+                <img src="assets/nilaga.jpg" alt="Nilagang Baka">
+              </div>
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h5 mb-0 fw-bold" style="color: var(--kk-green-dark);">Nilagang Baka</h3>
+                  <span class="kk-badge-gold">1h</span>
+                </div>
+                <p class="small mb-0" style="color: var(--kk-muted);">
+                  A warm boiled beef soup brimming with cabbage, potatoes, and sweet corn. Its clean, savory broth highlights the natural flavor of tender beef on rainy days.
+                </p>
+              </div>
+            </article>
+          </a>
+        </div>
 
-        </nav>
+        <div class="col-12 col-md-6 col-lg-4 kk-reveal">
+          <a href="recipe.html#bulalo" class="text-decoration-none text-reset">
+            <article class="kk-card h-100">
+              <div class="kk-card-img-wrap">
+                <img src="assets/bulalo.jpg" alt="Bulalo">
+              </div>
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h3 class="h5 mb-0 fw-bold" style="color: var(--kk-green-dark);">Bulalo</h3>
+                  <span class="kk-badge-gold">1h 30m</span>
+                </div>
+                <p class="small mb-0" style="color: var(--kk-muted);">
+                  A beloved beef shank soup simmered low and slow to draw out rich bone marrow flavor, served with corn, cabbage, and potatoes — a Tagaytay and Batangas favorite.
+                </p>
+              </div>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
 
-    </header>
+    <!-- Mid-Page Parallax Band -->
+    <section class="kk-parallax-band my-4">
+      <div class="kk-parallax-bg" data-parallax="0.22" style="background-image: url('assets/bulalo.jpg');"></div>
+      <div class="kk-parallax-overlay"></div>
+      <div class="container text-center kk-parallax-content kk-reveal">
+        <span class="kk-eyebrow">Cook Smarter &amp; Support Local</span>
+        <h2 class="display-6 fw-bold text-white mb-3">Plan Your Budget &amp; Shop Kitchen Merch</h2>
+        <p class="kk-hero-sub mb-4">
+          Compare estimated cooking costs and prep times, or pick up limited-edition Kusina Kita mugs, tote bags, magnets, and recipe notebooks.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="costing.html" class="btn btn-kk-gold">View Food Costing</a>
+          <a href="cart.html" class="btn btn-kk-outline">Browse Merchandise</a>
+        </div>
+      </div>
+    </section>
 
+    <!-- Highlights Strip -->
+    <section class="container py-5">
+      <div class="row g-4 text-center">
+        <div class="col-md-4 kk-reveal">
+          <div class="kk-card p-4 h-100">
+            <div class="fs-2 mb-2">🍲</div>
+            <h3 class="h5 fw-bold" style="color: var(--kk-green-dark);">Step-by-Step Videos</h3>
+            <p class="small mb-0" style="color: var(--kk-muted);">Every dish comes with clear ingredients, simple instructions, and a video guide so anyone can cook with confidence.</p>
+          </div>
+        </div>
+        <div class="col-md-4 kk-reveal">
+          <div class="kk-card p-4 h-100">
+            <div class="fs-2 mb-2">💰</div>
+            <h3 class="h5 fw-bold" style="color: var(--kk-green-dark);">Transparent Costing</h3>
+            <p class="small mb-0" style="color: var(--kk-muted);">Check estimated meal costs and cooking times ahead of your grocery run with our handy costing guide.</p>
+          </div>
+        </div>
+        <div class="col-md-4 kk-reveal">
+          <div class="kk-card p-4 h-100">
+            <div class="fs-2 mb-2">🛍️</div>
+            <h3 class="h5 fw-bold" style="color: var(--kk-green-dark);">Local Merch Shop</h3>
+            <p class="small mb-0" style="color: var(--kk-muted);">Take a piece of Kusina Kita home — try adding magnets, mugs, totes, and recipe notebooks to your cart.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <main>
-        <h1>Delicious Recipes in the Philippines!</h1>
-        <p>Explore our best dishes and discover new flavors every day!<br>
-            (Click Image for steps and procedure.)</p>
-        <p></p>
+  <footer class="kk-footer" id="bottom">
+    <div class="container text-center">
+      <div class="d-flex justify-content-center gap-3 flex-wrap mb-2 small">
+        <a href="index.html">Home</a>
+        <a href="recipe.html">Recipes</a>
+        <a href="costing.html">Costing</a>
+        <a href="about.html">About</a>
+        <a href="cart.html">Shop</a>
+      </div>
+      <p class="mb-0 small">&copy; 2025 Kusina Kita | All Rights Reserved</p>
+    </div>
+  </footer>
 
-        <h2>Delicious Filipino Recipes</h2>
+  <button id="backToTop" title="Go to top" aria-label="Back to top">↑</button>
 
-        <section>
-            <aside>
-                <a href="recipe.html#kaldereta">
-                    <img src="assets/kaldereta.jpg" alt="Kalderetang Baka">
-                </a>
-                <h3>Kalderetang Baka</h3>
-            </aside>
-            <p><b>Kalderetang Baka</b> is a classic Filipino beef stew made with tender beef chunks simmered in a rich
-                tomato sauce. It’s usually cooked with potatoes, carrots, bell peppers, and liver spread, giving it a
-                savory and slightly creamy taste. This dish is perfect for special occasions and family gatherings.</p>
-        </section>
-
-        <section>
-            <aside>
-                <a href="recipe.html#tinola">
-                    <img src="assets/tinola.jpg" alt="Tinolang Manok">
-                </a>
-                <h3>Tinolang Manok</h3>
-            </aside>
-            <p> <b>Tinolang Manok </b> a comforting Filipino chicken soup made with green papaya, chili leaves, and
-                ginger. The broth is light and flavorful, often served as a main dish during cold weather or when
-                someone is feeling under the weather. It’s a staple in many Filipino households for its warmth and
-                nutrition.</p>
-        </section>
-
-        <section>
-            <aside>
-                <a href="recipe.html#adobom">
-                    <img src="assets/adobo.jpg" alt="Adobong Manok">
-                </a>
-                <h3>Adobong Manok</h3>
-            </aside>
-            <p><b>Adobong Manok</b> is one of the most famous Filipino dishes, made by simmering chicken in a mixture of
-                soy sauce, vinegar, garlic, and bay leaves. The result is a tender and flavorful dish that balances
-                salty, tangy, and savory notes. It’s often enjoyed with steamed rice and sometimes paired with
-                hard-boiled eggs.</p>
-        </section>
-
-        <section>
-            <aside>
-                <a href="recipe.html#tilaps">
-                    <img src="assets/tilapia.jpg" alt="Sarciadong Tilapia">
-                </a>
-                <h3>Sarciadong Tilapia</h3>
-            </aside>
-            <p><i><b>Sarciadong Tilapia </b></i> is a Filipino dish featuring fried tilapia topped with a rich tomato
-                and egg sauce. It’s both simple and flavorful, combining the crispiness of fried fish with the tanginess
-                of sautéed tomatoes, onions, and garlic. This dish is commonly served as a quick and satisfying
-                home-cooked meal.</p>
-        </section>
-
-        <section>
-            <aside>
-                <a href="recipe.html#nilaga">
-                    <img src="assets/nilaga.jpg" alt="Nilagang baka">
-                </a>
-                <h3>Nilagang Baka</h3>
-            </aside>
-            <p><b> Nilagang Baka</b> is a Filipino boiled beef soup with vegetables like cabbage, potatoes, and corn. It
-                has a mild and savory broth that highlights the natural flavor of the beef. It’s a comforting meal often
-                served during cold or rainy days, perfect for sharing with the whole family.</p>
-        </section>
-
-        <section>
-            <aside>
-                <a href="recipe.html#bulalo">
-                    <img src="assets/bulalo.jpg" alt="Bulalo">
-                </a>
-                <h3>Bulalo</h3>
-            </aside>
-            <p><b>Bulalo</b> is a famous Filipino beef shank soup known for its rich, flavorful broth and tender meat.
-                It’s cooked slowly to extract the marrow and create a hearty, savory soup often served with corn,
-                cabbage, and potatoes. Bulalo is a favorite dish in many Filipino provinces, especially Tagaytay and
-                Batangas.</p>
-        </section>
-    </main>
-
-    <footer id="bottom">
-        <p>&copy; 2025 Kusina Kita | All Rights Reserved</p>
-    </footer>
-
-    <button id="backToTop" title="Go to top">↑</button>
-
-    <script>
-
-        function getSession() {
-            try {
-                return JSON.parse(localStorage.getItem("kk_session") || "null");
-            } catch (e) {
-                return null;
-            }
-        }
-
-        function renderNavAuth() {
-            const container = document.getElementById("navAuth");
-            if (!container) return;
-            const session = getSession();
-            if (session && session.username) {
-                let html = `<span style="color:#f0cd6e; font-weight:bold;">Hi, ${session.username}</span> `;
-                html += `<a href="my-orders.html">My Orders</a> `;
-                if (session.role === "admin") {
-                    html += `<a href="admin.html" style="color:#f0cd6e;">Admin</a> `;
-                }
-                html += `<a href="#" id="logoutLink" style="color:#e0e8e2;">Logout</a>`;
-                container.innerHTML = html;
-                document.getElementById("logoutLink").addEventListener("click", function (e) {
-                    e.preventDefault();
-                    localStorage.removeItem("kk_session");
-                    window.location.href = "index.html";
-                });
-            } else {
-                container.innerHTML = `<a href="login.html">Log in</a> <a href="register.html">Register</a>`;
-            }
-        }
-
-        function updateCartCount() {
-            try {
-                const cart = JSON.parse(localStorage.getItem("kk_cart") || "{}");
-                const count = Object.values(cart).reduce((sum, item) => sum + (item.qty || 0), 0);
-                const el = document.getElementById("cartCount");
-                if (el) el.textContent = count;
-            } catch (err) {
-                console.log("Cart count not available");
-            }
-        }
-
-        renderNavAuth();
-        updateCartCount();
-        window.addEventListener("storage", () => {
-            renderNavAuth();
-            updateCartCount();
-        });
-
-
-
-
-        // Show the button when user scrolls down 100px
-        window.onscroll = function () {
-            let button = document.getElementById("backToTop");
-            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-                button.style.display = "block";
-            } else {
-                button.style.display = "none";
-            }
-        };
-
-        // Scroll smoothly to top when button is clicked
-        document.getElementById("backToTop").onclick = function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        function goToBottom() {
-            window.scrollTo({
-                top: document.body.scrollHeight,
-                behavior: 'smooth'
-            });
-        }
-
-    </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
 </body>
 
 </html>

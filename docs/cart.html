@@ -2,600 +2,316 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kusina Kita — Shop (Cart)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop &amp; Cart — Kusina Kita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <style>
-    :root {
-      --green: #467750;
-      --gold: #f0cd6e;
-      --bg: #e0e8e2;
-      --muted: #6b8a72;
-      --card-bg: #ffffff;
-      --accent: #89c07e;
+    .kk-product-img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      object-fit: contain;
+      background: #f0f5f1;
+      padding: 16px;
     }
-
-    * {
-      box-sizing: border-box
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--green);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    header {
+    .kk-drawer {
       position: fixed;
       top: 0;
-      left: 0;
       right: 0;
-      background: var(--green);
-      color: var(--gold);
-      padding: 18px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-      z-index: 1000;
-    }
-
-    header .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px
-    }
-
-    header .brand img {
-      height: 56px;
-      border-radius: 8px
-    }
-
-    header h1 {
-      font-size: 20px;
-      margin: 0
-    }
-
-    header nav a {
-      color: #eaf3ea;
-      text-decoration: none;
-      margin-left: 18px;
-      font-weight: 600
-    }
-
-    main {
-      padding: 120px 20px 40px;
-      max-width: 1100px;
-      margin: 0 auto
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px
-    }
-
-    .product {
-      background: var(--card-bg);
-      padding: 14px;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-      text-align: center
-    }
-
-    .product img {
-      width: 160px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 8px
-    }
-
-    .product h3 {
-      margin: 0;
-      font-size: 18px;
-      color: var(--green)
-    }
-
-    .price {
-      font-weight: 700;
-      color: var(--muted)
-    }
-
-    .desc {
-      font-size: 13px;
-      color: #4b6a56
-    }
-
-    .btn {
-      background: var(--accent);
-      border: none;
-      padding: 8px 12px;
-      border-radius: 8px;
-      color: white;
-      cursor: pointer;
-      font-weight: 700
-    }
-
-    .btn.secondary {
-      background: #ffffff;
-      color: var(--green);
-      border: 2px solid var(--accent)
-    }
-
-    /* Cart drawer */
-    .cart-btn {
-      position: relative
-    }
-
-    .cart-count {
-      position: absolute;
-      top: -8px;
-      right: -8px;
-      background: #ff6b6b;
-      color: #fff;
-      border-radius: 50%;
-      width: 22px;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15)
-    }
-
-    .drawer {
-      position: fixed;
-      right: 0;
-      top: 0;
+      width: min(410px, 100%);
       height: 100vh;
-      width: 380px;
-      max-width: 92vw;
-      background: var(--card-bg);
-      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
-      transform: translateX(110%);
-      transition: transform 0.32s ease;
-      z-index: 1500;
-      padding: 18px;
+      background: #fff;
+      box-shadow: -12px 0 36px rgba(30, 54, 36, 0.24);
+      z-index: 1080;
+      transform: translateX(105%);
+      transition: transform 0.28s ease;
       display: flex;
       flex-direction: column;
-      gap: 12px
+      padding: 22px;
     }
-
-    .drawer.open {
-      transform: translateX(0)
+    .kk-drawer.open {
+      transform: translateX(0);
     }
-
-    .drawer h2 {
-      margin: 0 0 6px 0
+    .kk-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 38, 24, 0.45);
+      z-index: 1070;
+      display: none;
     }
-
-    .cart-items {
+    .kk-drawer-backdrop.open {
+      display: block;
+    }
+    .kk-cart-items {
       flex: 1;
-      overflow: auto;
-      padding-right: 6px
+      overflow-y: auto;
+      padding: 12px 0;
     }
-
-    .cart-item {
+    .kk-cart-item {
       display: flex;
-      gap: 10px;
-      align-items: center;
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid #eef4ec
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(70, 119, 80, 0.12);
     }
-
-    .cart-item img {
+    .kk-cart-item img {
       width: 64px;
       height: 64px;
-      border-radius: 6px;
-      object-fit: cover
-    }
-
-    .cart-item .meta {
-      flex: 1
-    }
-
-    .qty {
-      display: flex;
-      gap: 6px;
-      align-items: center
-    }
-
-    .small {
-      font-size: 13px;
-      color: #58755f
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 6px;
-      border-top: 1px dashed #e6efe6
-    }
-
-    .checkout {
-      background: var(--green);
-      color: var(--gold);
-      border: none;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer
-    }
-
-    /* Empty state */
-    .empty {
-      padding: 24px;
-      text-align: center;
-      color: #7b9b86
-    }
-
-    /* Responsive */
-    @media (max-width:600px) {
-      header {
-        padding: 12px
-      }
-
-      header .brand img {
-        height: 46px
-      }
-
-      .drawer {
-        width: 100%
-      }
-    }
-
-    /* subtle footer */
-    footer {
-      max-width: 1100px;
-      margin: 20px auto 40px;
-      padding: 10px;
-      color: #375a44;
-      text-align: center
-    }
-
-    #imageModal img {
-      transition: transform 0.3s;
-    }
-
-    #imageModal img:hover {
-      transform: scale(1.05);
-    }
-
-    @media (max-width:600px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      header nav {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-      }
-
-      header nav a {
-        margin-left: 0;
-        font-size: 14px;
-      }
-
-      header h1 {
-        font-size: 18px;
-      }
-
-        .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .product img {
-    width: 100%;
-    height: auto;
-  }
-
-  .product h3 {
-    font-size: 16px;
-  }
-
-  .desc {
-    font-size: 14px;
-  }
-
-  .drawer {
-  max-width: 92vw;
-  }
-  
+      object-fit: contain;
+      background: #f0f5f1;
+      border-radius: 10px;
+      padding: 6px;
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <div class="brand">
-      <img src="assets/logoW.png" alt="Kusina Kita logo" onerror="this.style.display='none'">
-      <div>
-        <h1>Kusina Kita Shop</h1>
-        <div style="font-size:12px;color:#cfe7d1">Merch &amp; Locally made </div>
-      </div>
-    </div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="recipe.html">Recipes</a>
-      <a href="my-orders.html">Order list</a>
 
-      <button id="openCart" class="btn cart-btn" aria-label="Open cart">Cart 🧾 <span id="cartCount"
-          class="cart-count">0</span></button>
+  <!-- Floating Center Island Navbar -->
+  <div class="kk-island-wrap">
+    <nav class="navbar navbar-expand-lg kk-island-nav">
+      <div class="container-fluid px-1">
+        <a class="navbar-brand" href="index.html">
+          <img src="assets/logoW.png" alt="Kusina Kita Logo">
+          <span>Kusina Kita</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#kkNav"
+          aria-controls="kkNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="kkNav">
+          <ul class="navbar-nav align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="recipe.html">Recipes</a></li>
+            <li class="nav-item"><a class="nav-link" href="costing.html">Costing</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-orders.html">My Orders</a></li>
+            <li class="nav-item">
+              <button id="openCart" class="nav-link kk-cart-pill border-0" type="button">
+                Cart 🧾 <span class="kk-cart-badge" id="cartCount" data-cart-count>0</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
     </nav>
+  </div>
+
+  <!-- Parallax Header -->
+  <header class="kk-parallax-hero kk-hero-sm">
+    <div class="kk-parallax-bg" data-parallax="0.24" style="background-image: url('assets/place2.jpg');"></div>
+    <div class="kk-parallax-overlay"></div>
+    <div class="container text-center kk-parallax-content">
+      <span class="kk-eyebrow">Merch &amp; Locally Made</span>
+      <h1 class="kk-hero-title">Kusina Kita <span>Shop</span></h1>
+      <p class="kk-hero-sub mb-0">
+        Fridge magnets, mugs, tote bags, and recipe notebooks — perfect for gifts, souvenirs, or your own kitchen. Orders are saved locally in your browser for this demo.
+      </p>
+    </div>
   </header>
 
-  <div id="imageModal"
-    style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:2000;">
-    <img id="modalImg" src="assets/magnet.png"
-      style="max-width:90%; max-height:90%; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.5);">
-  </div>
+  <main class="container py-5">
+    <div class="row g-4" id="products"></div>
 
-
-  <main>
-    <h2 style="margin-bottom:6px">Kusina Kita Merchandise</h2>
-    <p style="margin-top:0;color:#496a56;">Fridge magnets, mugs, tote bags, and recipe notebooks — perfect for gifts,
-      souvenirs, or your own kitchen. Click <strong>"Add to cart"</strong> to try the cart system.</p>
-
-    <div class="grid" id="products"></div>
-
-    <section
-      style="margin-top:24px;padding:16px;border-radius:12px;background:var(--card-bg);box-shadow:0 6px 18px rgba(0,0,0,0.06)">
-      <h3 style="margin-top:0">Simple Notes</h3>
-      <ul style="color:#4b6a56">
-        <li>Review your items before checking out to make sure everything looks right.</li>
+    <section class="kk-card p-4 p-lg-5 mt-5 kk-reveal">
+      <h2 class="h5 fw-bold mb-3" style="color: var(--kk-green);">Shopping Notes</h2>
+      <ul class="small mb-0 d-flex flex-column gap-2" style="color: var(--kk-muted);">
+        <li>Review your items in the cart drawer before checking out to make sure everything looks right.</li>
         <li>Prices and availability are subject to change until your order is confirmed.</li>
-        <li>Enjoy hassle-free returns within the allowed return period.</li>
-        <li>Have a promo code? Be sure to apply it before paying.</li>
-        <li>Want to save an item for later? Add it to your wishlist.</li>
-
+        <li>This GitHub Pages demo stores your cart and submitted orders in your browser’s local storage.</li>
+        <li>Have a special request? Leave a note during checkout.</li>
       </ul>
     </section>
-
   </main>
 
-  <div id="cartDrawer" class="drawer" aria-hidden="true">
-    <div style="display:flex;align-items:center;justify-content:space-between">
-      <h2>Your Cart</h2>
-      <div>
-        <button id="closeCart" class="btn secondary">Close</button>
-      </div>
-    </div>
-
-    <div class="cart-items" id="cartItems"></div>
-
-    <div id="cartFooter">
-
-      <!-- COMMENT + FILE INPUT -->
-      <div style="margin-top:15px; padding:10px; border:1px solid #d4e4d4; border-radius:10px; background:#f4f7f4;">
-        <label style="font-weight:bold; display:block; margin-bottom:6px;">Add a Note or Report:</label>
-        <textarea id="orderNote" placeholder="Write your comment, request, or report..."
-          style="width:100%; height:70px; padding:8px; border-radius:8px; border:1px solid #b8c8b8;"></textarea>
-
-        <label style="font-weight:bold; display:block; margin:10px 0 4px;">Attach a File (Optional):</label>
-        <input type="file" id="fileInput" style="width:100%; padding:6px; border:1px solid #b8c8b8; border-radius:6px;">
-
-        <!-- NEW SUBMIT BUTTON -->
-
-      </div>
-
-
-      <div class="total-row" style="margin-top:10px;">
-        <div class="small">Subtotal</div>
-        <div id="subtotal">₱0.00</div>
-      </div>
-
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button id="clearCart" class="btn secondary">Clear</button>
-        <button id="checkoutBtn" class="checkout">Checkout</button>
-      </div>
-
-    </div>
+  <!-- Image Preview Modal -->
+  <div id="imageModal" style="display:none; position:fixed; inset:0; background:rgba(20,38,24,0.84); justify-content:center; align-items:center; z-index:2000; padding:20px;">
+    <img id="modalImg" src="assets/magnet.png" alt="Product preview" style="max-width:92%; max-height:88%; border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,0.45); background:#fff; padding:12px;">
   </div>
 
-  <footer>&copy; 2025 Kusina Kita — All rights reserved</footer>
+  <!-- Cart Drawer -->
+  <div id="drawerBackdrop" class="kk-drawer-backdrop"></div>
+  <aside id="cartDrawer" class="kk-drawer" aria-hidden="true">
+    <div class="d-flex align-items-center justify-content-between pb-3 border-bottom">
+      <h2 class="h4 fw-bold mb-0" style="color: var(--kk-green-dark);">Your Cart</h2>
+      <button id="closeCart" class="btn btn-sm btn-outline-secondary rounded-pill px-3" type="button">Close</button>
+    </div>
 
+    <div class="kk-cart-items" id="cartItems"></div>
+
+    <div class="pt-3 border-top">
+      <div class="p-3 rounded-3 mb-3" style="background: var(--kk-surface); border: 1px solid rgba(70,119,80,0.16);">
+        <label for="orderNote" class="form-label small fw-bold mb-1" style="color: var(--kk-green-dark);">Order Note or Request</label>
+        <textarea id="orderNote" class="form-control form-control-sm" rows="2" placeholder="Write your comment or special request..."></textarea>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-semibold" style="color: var(--kk-muted);">Subtotal</span>
+        <span id="subtotal" class="fs-5 fw-bold" style="color: var(--kk-green-dark);">₱0.00</span>
+      </div>
+      <div class="d-flex gap-2">
+        <button id="clearCart" class="btn btn-outline-secondary rounded-pill flex-fill" type="button">Clear</button>
+        <button id="checkoutBtn" class="btn btn-kk-gold flex-fill" type="button">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="kk-footer">
+    <div class="container text-center">
+      <p class="mb-0 small">&copy; 2025 Kusina Kita | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" title="Go to top" aria-label="Back to top">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
   <script>
     const CART_KEY = "kk_cart";
     const ORDERS_KEY = "kk_orders";
 
-    function loadCart() {
-      try {
-        return JSON.parse(localStorage.getItem(CART_KEY) || "{}");
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveCart(cart) {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-      renderCart();
-    }
-
-    function updateCartCount() {
-      const cart = loadCart();
-      const count = Object.values(cart).reduce((sum, item) => sum + (item.qty || 0), 0);
-      const el = document.getElementById("cartCount");
-      if (el) el.textContent = count;
-    }
-
-    // sample products
     const PRODUCTS = [
-      { id: 'magnet', title: 'Kusina Kita Fridge Magnet', price: 85.00, img: 'assets/magnet.png', desc: 'Cute magnet featuring classic Filipino dishes.' },
-      { id: 'mug', title: 'Kusina Kita Mug (350ml - Limited Edition)', price: 499.00, img: 'assets/mug.png', desc: 'Ceramic mug — microwave & dishwasher safe. Make it your Favorite Mug! Kusina Kita Represents.' },
-      { id: 'tote', title: 'Kusina Kita Tote Bag', price: 299.00, img: 'assets/tote.png', desc: 'Canvas tote bag — sturdy for groceries. Everywhere you go, Kusina Kita is on the Go!' },
-      { id: 'notebook', title: 'Recipe Notebook', price: 450.00, img: 'assets/notebooks.png', desc: 'A5 notebook with recipe templates. It includes the ingridients, secret recipes, procedures with love and joy.' }
+      { id: "magnet", title: "Kusina Kita Fridge Magnet", price: 85.00, img: "assets/magnet.png", desc: "Cute magnet featuring classic Filipino dishes." },
+      { id: "mug", title: "Kusina Kita Mug (350ml - Limited Edition)", price: 499.00, img: "assets/mug.png", desc: "Ceramic mug — microwave and dishwasher safe. Show off your love for Filipino cooking." },
+      { id: "tote", title: "Kusina Kita Tote Bag", price: 299.00, img: "assets/tote.png", desc: "Sturdy canvas tote bag for market runs. Everywhere you go, Kusina Kita goes with you!" },
+      { id: "notebook", title: "Recipe Notebook", price: 450.00, img: "assets/notebooks.png", desc: "A5 notebook with recipe templates for ingredients, family secrets, and cooking notes." }
     ];
 
+    const formatPeso = n => "₱" + Number(n || 0).toFixed(2);
+    const loadCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY) || "{}"); } catch { return {}; } };
+    const saveCart = cart => { localStorage.setItem(CART_KEY, JSON.stringify(cart)); renderCart(); };
 
-    // render products
-    const productsEl = document.getElementById('products');
-    function formatPeso(n) { return '₱' + n.toFixed(2) }
-
+    // Render products grid
+    const productsEl = document.getElementById("products");
     PRODUCTS.forEach(p => {
-      const el = document.createElement('article'); el.className = 'product';
-      el.innerHTML = `
-        <img src="${p.img}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/160x120?text=No+Image'">
-        <h3>${p.title}</h3>
-        <div class="price">${formatPeso(p.price)}</div>
-        <div class="desc">${p.desc}</div>
-        <div style="display:flex;gap:8px;margin-top:6px">
-          <button class="btn add" data-id="${p.id}">Add to cart</button>
-          <button class="btn secondary" onclick="viewDetails('${p.id}')">View</button>
-        </div>
+      const col = document.createElement("div");
+      col.className = "col-12 col-sm-6 col-lg-3";
+      col.innerHTML = `
+        <article class="kk-card h-100 d-flex flex-column">
+          <img src="${p.img}" alt="${p.title}" class="kk-product-img">
+          <div class="p-3 d-flex flex-column flex-grow-1">
+            <h3 class="h6 fw-bold mb-1" style="color: var(--kk-green-dark);">${p.title}</h3>
+            <div class="fw-bold mb-2" style="color: var(--kk-green);">${formatPeso(p.price)}</div>
+            <p class="small mb-3 flex-grow-1" style="color: var(--kk-muted);">${p.desc}</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-kk-green btn-sm flex-grow-1 add" data-id="${p.id}">Add to cart</button>
+              <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" type="button" onclick="viewDetails('${p.id}')">View</button>
+            </div>
+          </div>
+        </article>
       `;
-      productsEl.appendChild(el);
+      productsEl.appendChild(col);
     });
 
     function viewDetails(id) {
       const p = PRODUCTS.find(x => x.id === id);
-      const modal = document.getElementById('imageModal');
-      const modalImg = document.getElementById('modalImg');
-      modalImg.src = p.img;
-      modal.style.display = 'flex';
-
-      // Click outside image to close
-      modal.onclick = () => {
-        modal.style.display = 'none';
-      };
-    }
-
-
-    // cart logic (localStorage)
-    function addToCart(id) {
-      const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      const cart = loadCart();
-      if (cart[id]) {
-        cart[id].qty += 1;
-      } else {
-        cart[id] = { id: p.id, title: p.title, price: p.price, img: p.img, qty: 1 };
-      }
-      saveCart(cart);
-      openDrawer();
+      const modal = document.getElementById("imageModal");
+      document.getElementById("modalImg").src = p.img;
+      modal.style.display = "flex";
+      modal.onclick = () => { modal.style.display = "none"; };
     }
 
-    updateCartCount();
-
-
-    // attach add buttons
-    document.querySelectorAll('.add').forEach(b => {
-      b.addEventListener('click', e => {
-        addToCart(e.currentTarget.dataset.id);
-      });
-    });
-
-    // render drawer
-    const drawer = document.getElementById('cartDrawer');
-    const cartItemsEl = document.getElementById('cartItems');
-    const cartCountEl = document.getElementById('cartCount');
-    const subtotalEl = document.getElementById('subtotal');
+    const drawer = document.getElementById("cartDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const cartItemsEl = document.getElementById("cartItems");
+    const subtotalEl = document.getElementById("subtotal");
 
     function renderCart() {
       const cart = loadCart();
-      cartItemsEl.innerHTML = '';
-      let totalQty = 0, total = 0;
       const keys = Object.keys(cart);
-      if (keys.length === 0) { cartItemsEl.innerHTML = '<div class="empty">Your cart is empty.</div>'; subtotalEl.textContent = formatPeso(0); cartCountEl.textContent = '0'; return; }
+      cartItemsEl.innerHTML = "";
+      let total = 0;
 
-      keys.forEach(k => {
-        const it = cart[k];
-        totalQty += it.qty; total += it.price * it.qty;
-        const itemEl = document.createElement('div'); itemEl.className = 'cart-item';
-        itemEl.innerHTML = `
-          <img src="${it.img}" onerror="this.src='https://via.placeholder.com/64x64?text=No'">
-          <div class="meta">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div style="font-weight:700">${it.title}</div>
-              <div style="font-weight:700">${formatPeso(it.price * it.qty)}</div>
+      if (keys.length === 0) {
+        cartItemsEl.innerHTML = `<p class="text-center small my-5" style="color: var(--kk-muted);">Your cart is empty.</p>`;
+      } else {
+        keys.forEach(k => {
+          const it = cart[k];
+          total += it.price * it.qty;
+          const row = document.createElement("div");
+          row.className = "kk-cart-item";
+          row.innerHTML = `
+            <img src="${it.img}" alt="${it.title}">
+            <div class="flex-grow-1">
+              <div class="d-flex justify-content-between gap-2">
+                <strong class="small">${it.title}</strong>
+                <strong class="small">${formatPeso(it.price * it.qty)}</strong>
+              </div>
+              <div class="small mb-2" style="color: var(--kk-muted);">${formatPeso(it.price)} each</div>
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-secondary rounded-circle px-2 py-0" data-action="dec" data-id="${it.id}">-</button>
+                <span class="small fw-semibold">Qty: ${it.qty}</span>
+                <button class="btn btn-sm btn-kk-green px-2 py-0" data-action="inc" data-id="${it.id}">+</button>
+                <button class="btn btn-sm btn-link text-danger ms-auto p-0 small" data-action="remove" data-id="${it.id}">Remove</button>
+              </div>
             </div>
-            <div class="small">${formatPeso(it.price)} each</div>
-            <div class="qty" style="margin-top:8px">
-              <button class="btn secondary small-btn" data-action="dec" data-id="${it.id}">-</button>
-              <div style="min-width:36px;text-align:center">Qty: <strong>${it.qty}</strong></div>
-              <button class="btn small-btn" data-action="inc" data-id="${it.id}">+</button>
-              <button class="btn secondary" style="margin-left:auto" data-action="remove" data-id="${it.id}">Remove</button>
-            </div>
-          </div>
-        `;
-        cartItemsEl.appendChild(itemEl);
-      });
+          `;
+          cartItemsEl.appendChild(row);
+        });
+      }
 
       subtotalEl.textContent = formatPeso(total);
-      cartCountEl.textContent = totalQty;
+      if (window.KusinaKita) window.KusinaKita.updateCartBadge();
     }
 
-    // drawer open/close
     function openDrawer() {
-      drawer.classList.add('open');
-      drawer.setAttribute('aria-hidden', 'false');
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
       renderCart();
     }
 
     function closeDrawer() {
-      drawer.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
     }
 
+    document.querySelectorAll(".add").forEach(btn => {
+      btn.addEventListener("click", e => {
+        const id = e.currentTarget.dataset.id;
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return;
+        const cart = loadCart();
+        if (cart[id]) cart[id].qty += 1;
+        else cart[id] = { id: p.id, title: p.title, price: p.price, img: p.img, qty: 1 };
+        saveCart(cart);
+        openDrawer();
+      });
+    });
 
-    const openCartBtn = document.getElementById('openCart');
-    if (openCartBtn) {
-      openCartBtn.addEventListener('click', openDrawer);
-    }
+    document.getElementById("openCart").addEventListener("click", openDrawer);
+    document.getElementById("closeCart").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
-    document.getElementById('closeCart').addEventListener('click', closeDrawer);
-
-    // delegate cart buttons
-    cartItemsEl.addEventListener('click', function (e) {
-      const btn = e.target.closest('button');
+    cartItemsEl.addEventListener("click", e => {
+      const btn = e.target.closest("button");
       if (!btn) return;
-
-      const action = btn.dataset.action;
-      const id = btn.dataset.id;
-
+      const { action, id } = btn.dataset;
       const cart = loadCart();
-
       if (!cart[id]) return;
-
-      if (action === 'inc') cart[id].qty += 1;
-      else if (action === 'dec') cart[id].qty = Math.max(1, cart[id].qty - 1);
-      else if (action === 'remove') delete cart[id];
-
+      if (action === "inc") cart[id].qty += 1;
+      else if (action === "dec") cart[id].qty = Math.max(1, cart[id].qty - 1);
+      else if (action === "remove") delete cart[id];
       saveCart(cart);
     });
 
-    // clear cart
-    document.getElementById('clearCart').addEventListener('click', function () {
-      if (!confirm('Clear your cart?')) return;
+    document.getElementById("clearCart").addEventListener("click", () => {
+      if (!confirm("Clear your cart?")) return;
       localStorage.removeItem(CART_KEY);
       renderCart();
     });
 
-    // checkout (localStorage demo)
-    document.getElementById('checkoutBtn').addEventListener('click', function () {
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
       const cart = loadCart();
-
       if (Object.keys(cart).length === 0) {
-        alert('Your cart is empty');
+        alert("Your cart is empty.");
         return;
       }
-
-      let total = 0;
-      Object.values(cart).forEach(i => {
-        total += i.price * i.qty;
-      });
-
+      const total = Object.values(cart).reduce((sum, i) => sum + i.price * i.qty, 0);
       const note = document.getElementById("orderNote").value.trim();
       const session = JSON.parse(localStorage.getItem("kk_session") || "null");
       const username = (session && session.username) ? session.username : "Guest";
@@ -603,38 +319,20 @@
       const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const nextId = orders.length > 0 ? Math.max(...orders.map(o => o.id)) + 1 : 1;
       const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
+      const pad = n => String(n).padStart(2, "0");
       const createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
-      orders.unshift({
-        id: nextId,
-        username,
-        items: cart,
-        total,
-        note,
-        status: "Pending",
-        created_at: createdAt
-      });
-
+      orders.unshift({ id: nextId, username, items: cart, total, note, status: "Pending", created_at: createdAt });
       localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
       localStorage.removeItem(CART_KEY);
       document.getElementById("orderNote").value = "";
 
-      alert('Order submitted successfully! (Saved locally in your browser)');
+      alert("Order submitted successfully! (Saved locally in your browser)");
       renderCart();
       closeDrawer();
     });
 
-    updateCartCount();
-
-
-    // initial render
     renderCart();
-
-    // keyboard: Esc to close
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
-
-
   </script>
 </body>
 
